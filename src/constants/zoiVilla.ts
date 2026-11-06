@@ -1,15 +1,5 @@
-// Zoi Villa Residence (Tiranë): the residence and its 15 apartments, shown on
-// /rezidenca-zoi-villa. The data lives here (not in the backend) so the pages,
-// vite.config.ts and the Vercel functions in /api can all read it. Keep this
-// file free of React, browser APIs and "@/" imports.
-//
-// To update an apartment (e.g. mark it sold), change its `status` below.
-
 export const ZOI_VILLA_PATH = "/rezidenca-zoi-villa";
 
-// Photos and floor plans are served from the residence's own image folder.
-// To host them on triotravel.al instead, copy them to /public/images/zoi-villa
-// and set this to "/images/zoi-villa".
 const IMAGES = "https://www.zoi-villa.al/images";
 
 export type ZoiUnitStatus = "available" | "sold";
@@ -23,9 +13,7 @@ export type ZoiUnit = {
   status: ZoiUnitStatus;
   floor: number;
   orientation: string;
-  /** Gross area in m² */
   area: number;
-  /** Net (usable) area in m² */
   netArea: number;
   bedrooms: number;
   bathrooms: number;
@@ -62,7 +50,6 @@ export const ZOI_VILLA = {
 } as const;
 
 type UnitInput = Omit<ZoiUnit, "slug" | "gallery" | "floorPlan"> & {
-  // Gallery file names inside /apartments/stair{n}/ (the shared photo first)
   photos: [string, string];
 };
 
