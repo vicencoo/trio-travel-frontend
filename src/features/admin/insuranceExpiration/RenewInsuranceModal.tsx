@@ -5,6 +5,7 @@ import { Button } from '@/components/button';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import { Close } from '@/icons';
+import { LicensePlate } from '@/components/licensePlate';
 
 export const RenewInsuranceModal = ({
   closeModal,
@@ -15,7 +16,7 @@ export const RenewInsuranceModal = ({
   newExpirationDate,
 }: RenewInsuranceModalProps) => {
   const INFO = [
-    { label: 'targa e makinës', value: insurance?.car_plate },
+    { label: 'targa e makinës', value: insurance?.car_plate, isPlate: true },
     { label: 'skadimi i mëparshëm', value: insurance?.expiration_date },
   ];
   return (
@@ -54,12 +55,16 @@ export const RenewInsuranceModal = ({
                 size='text-[10px]'
                 className='uppercase tracking-wider text-gray-400 dark:text-slate-300'
               />
-              <Text
-                text={insur.value}
-                size='text-sm'
-                font='font-semibold'
-                className='uppercase tracking-wider text-slate-900 dark:text-slate-200'
-              />
+              {insur.isPlate ? (
+                <LicensePlate plate={insur.value} />
+              ) : (
+                <Text
+                  text={insur.value}
+                  size='text-sm'
+                  font='font-semibold'
+                  className='uppercase tracking-wider text-slate-900 dark:text-slate-200'
+                />
+              )}
             </div>
           ))}
         </div>

@@ -3,6 +3,7 @@ import './styles.css';
 import { Text } from '@/components/text';
 import { Button } from '@/components/button';
 import { Close, RefreshIcon } from '@/icons';
+import { LicensePlate } from '@/components/licensePlate';
 
 export const InsuranceDetailPanel = ({
   closePanel,
@@ -16,7 +17,7 @@ export const InsuranceDetailPanel = ({
   const initials = name?.map((n) => n.slice(0, 1)).join('');
 
   const INFO = [
-    { label: 'targa e mjetit', value: insurance?.car_plate },
+    { label: 'targa e mjetit', value: insurance?.car_plate, isPlate: true },
     { label: 'numër kontakti', value: insurance?.contact_number },
     { label: 'data e skadencës', value: insurance?.expiration_date },
     { label: 'emri i klientit', value: insurance?.client_name },
@@ -79,12 +80,16 @@ export const InsuranceDetailPanel = ({
                   font='font-medium'
                   className='uppercase tracking-wider text-gray-500 dark:text-slate-400'
                 />
-                <Text
-                  text={item.value}
-                  size='text-sm'
-                  font='font-medium'
-                  className='uppercase tracking-wider text-slate-800 dark:text-slate-300'
-                />
+                {item.isPlate ? (
+                  <LicensePlate plate={item.value} />
+                ) : (
+                  <Text
+                    text={item.value}
+                    size='text-sm'
+                    font='font-medium'
+                    className='uppercase tracking-wider text-slate-800 dark:text-slate-300'
+                  />
+                )}
               </div>
             ))}
           </div>

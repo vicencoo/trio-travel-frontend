@@ -1,4 +1,5 @@
 import { Card } from "@/components/card";
+import { LicensePlate } from "@/components/licensePlate";
 import { Text } from "@/components/text";
 import type { InsuranceCardProps } from "./types";
 
@@ -86,9 +87,7 @@ export const InsuranceCard = ({ insurance, openPanel }: InsuranceCardProps) => {
 
         {/* Center: Plate */}
         <div className="flex-shrink-0 hidden sm:flex">
-          <span className="py-1.5 px-3 rounded-md bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono font-semibold tracking-widest uppercase">
-            {insurance.car_plate}
-          </span>
+          <LicensePlate plate={insurance.car_plate} />
         </div>
 
         {/* Right: Status badge + days */}

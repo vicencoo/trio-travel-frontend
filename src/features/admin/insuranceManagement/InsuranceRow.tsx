@@ -1,6 +1,7 @@
 import { Text } from "@/components/text";
 import type { InsuranceRowProps } from "./types";
 import { ActionMenu } from "@/components/actionMenu";
+import { LicensePlate } from "@/components/licensePlate";
 
 export const InsuranceRow = ({
   insurance,
@@ -21,13 +22,8 @@ export const InsuranceRow = ({
         font="font-medium"
         className="capitalize md:col-span-2 col-span-3  text-slate-900 dark:text-slate-300"
       />
-      <div className="col-span-2 flex w-max py-2 px-4 rounded-lg bg-slate-200 dark:bg-slate-700">
-        <Text
-          text={insurance.car_plate}
-          size="md:text-sm text-xs"
-          font="font-medium"
-          className="uppercase text-slate-900 dark:text-slate-300"
-        />
+      <div className="col-span-2 flex">
+        <LicensePlate plate={insurance.car_plate} />
       </div>
       <Text
         text={insurance.expiration_date}
