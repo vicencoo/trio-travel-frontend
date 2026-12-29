@@ -1,6 +1,5 @@
-import { ArrowRightAlt } from '@/icons';
+import { ArrowUpRight } from '@/icons';
 import { Image } from '../image';
-import { Text } from '../text';
 import type { DestCardProps } from './types';
 
 export const DestinationCard = ({ destination, index }: DestCardProps) => {
@@ -24,60 +23,40 @@ Jam i interesuar për një udhëtim në ${city}, ${country}.
 Ju lutem, a mund të më dërgoni informacion të detajuar mbi ofertat, çmimet dhe datat e disponueshme?
 Faleminderit.`,
   );
+
   return (
-    <div
-      className='public-reveal flex flex-col bg-white overflow-hidden rounded-2xl shadow-sm 
-    md:h-[320px] h-[355px] relative hover:shadow-lg hover:scale-105 transition-all duration-300 will-change-transform'
-    >
+    <article className='public-reveal group relative flex aspect-[3/4] w-full flex-col justify-end overflow-hidden rounded-[1.5rem] bg-ink text-white'>
       <Image
         src={img}
         alt={destination.country}
         loading={index < 4 ? 'eager' : 'lazy'}
         priority={index < 4 ? 'high' : 'auto'}
-        className='h-[220px] object-cover'
+        className='img-zoom absolute inset-0 h-full w-full object-cover'
       />
-      <div className='absolute bottom-0 h-[135px] md:h-[140px] bg-white rounded-t-2xl flex w-full p-3 flex-col justify-between'>
-        <div className='flex flex-col gap-2'>
-          <Text
-            text={destination.slogan}
-            size='text-sm'
-            font='font-semibold'
-            className='text-gray-600'
-          />
-          <Text
-            text={`${destination.city}, ${destination.country}`}
-            size='text-base'
-            font='font-semibold font-serif'
-            className='capitalize'
-          />
-        </div>
-        {/* {destination.destination_types && (
-          <div className='flex items-center gap-2 flex-wrap'>
-            {destination.destination_types.map((type, index) => (
-              <span
-                className='text-xs font-medium capitalize px-2 py-1 bg-slate-100 text-slate-700 rounded-md'
-                key={index}
-              >
-                {type.type}
-              </span>
-            ))}
-          </div>
-        )} */}
+      <div className='absolute inset-0 bg-gradient-to-t from-ink/95 via-ink/30 to-transparent' />
 
-        <span
-          className='flex items-center border-b border-emerald-500 w-fit gap-1 cursor-pointer hover:scale-105 transition-all duration-300 will-change-transform'
-          onClick={() =>
-            window.open(`https://wa.me/355696900916?text=${message}`)
-          }
+      <div className='relative flex flex-col gap-3 p-5'>
+        {destination.slogan && (
+          <p className='line-clamp-2 text-[13px] font-medium leading-5 text-white/75'>
+            {destination.slogan}
+          </p>
+        )}
+        <h3 className='font-display text-2xl font-medium capitalize leading-tight'>
+          {destination.city}
+          <span className='block font-body text-[11px] font-bold uppercase tracking-[0.2em] text-white/60'>
+            {destination.country}
+          </span>
+        </h3>
+        <a
+          href={`https://wa.me/355696900916?text=${message}`}
+          target='_blank'
+          rel='noopener noreferrer'
+          className='mt-1 inline-flex w-fit items-center gap-1.5 rounded-full bg-white/10 px-4 py-2 text-[13px] font-semibold ring-1 ring-white/25 backdrop-blur-md transition-colors duration-300 hover:bg-brand hover:ring-brand'
         >
-          <Text
-            text={'Kontakto Agjencinë'}
-            font='font-medium'
-            className='text-emerald-500'
-          />
-          <ArrowRightAlt className='text-emerald-500' />
-        </span>
+          Kontakto Agjencinë
+          <ArrowUpRight size={15} />
+        </a>
       </div>
-    </div>
+    </article>
   );
 };

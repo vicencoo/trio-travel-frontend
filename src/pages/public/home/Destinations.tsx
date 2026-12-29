@@ -1,138 +1,85 @@
-import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
-import type { DestinationsProps } from "./types";
-import { Image } from "@/components/image";
-import { Text } from "@/components/text";
-import { ChevronLeft, ChevronRight } from "@/icons";
-import "./destinations.css";
+import { useRef } from 'react';
+import { Link } from 'react-router-dom';
+import type { DestinationsProps } from './types';
+import { Image } from '@/components/image';
+import { ChevronLeft, ChevronRight } from '@/icons';
 
-const VISIBLE_COUNT = 8;
-
+// Horizontal, swipeable strip of destinations (native scroll snapping, no
+// resize listeners)
 export const Destinations = ({ destinations }: DestinationsProps) => {
-  const [startIndex, setStartIndex] = useState(0);
-  const [visibleCount, setVisibleCount] = useState<number>(VISIBLE_COUNT);
-  const [slideDirection, setSlideDirection] = useState<"left" | "right" | null>(
-    null
-  );
-  const total = destinations?.length || 0;
+  const trackRef = useRef<HTMLUListElement>(null);
 
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 497) {
-        setVisibleCount(2);
-      } else if (window.innerWidth < 690) {
-        setVisibleCount(3); // below md
-      } else if (window.innerWidth < 757) {
-        setVisibleCount(4); // below md
-      } else if (window.innerWidth < 1077) {
-        setVisibleCount(5); // below lg
-      } else if (window.innerWidth < 1277) {
-        setVisibleCount(6); // below lg
-      } else {
-        setVisibleCount(8); // md and up
-      }
-    };
-    handleResize(); // run on mount
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
+  if (!destinations || destinations.length === 0) return null;
 
-  const prev = () => {
-    setSlideDirection("left");
-    setStartIndex((prev) => (prev - 1 + total) % total);
+  const scroll = (direction: 1 | -1) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: 'smooth' });
   };
 
-  const next = () => {
-    setSlideDirection("right");
-    setStartIndex((prev) => (prev + 1) % total);
-  };
-
-  useEffect(() => {
-    if (!slideDirection) return;
-
-    const timer = window.setTimeout(() => {
-      setSlideDirection(null);
-    }, 260);
-
-    return () => window.clearTimeout(timer);
-  }, [slideDirection, startIndex]);
-
-  const visibleItems = [];
-  if (destinations && total > 0) {
-    for (let i = 0; i < visibleCount; i++) {
-      visibleItems.push(destinations[(startIndex + i) % total]);
-    }
-  }
   return (
-    <div className="flex items-center gap-3 select-none">
-      <button
-        type="button"
-        className="min-w-9 h-9 flex items-center justify-center rounded-full bg-white border border-gray-200 shadow-sm cursor-pointer hover:bg-gray-50 hover:scale-105 transition-all duration-300"
-        onClick={prev}
+    <div className='flex flex-col gap-6'>
+      <ul
+        ref={trackRef}
+        className='hide-scrollbar -mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 sm:-mx-5 sm:px-5 md:mx-0 md:px-0'
       >
-        <ChevronLeft fontSize="medium" />
-      </button>
-
-      <div
-        className={`flex items-center sm:justify-between justify-center sm:gap-0 gap-6 w-full ${
-          slideDirection === "left"
-            ? "destinations-slide-left"
-            : slideDirection === "right"
-              ? "destinations-slide-right"
-              : ""
-        }`}
-      >
-        {visibleItems?.slice(0, visibleCount).map((destination) => {
+        {destinations.map((destination, index) => {
           const firstImage = destination?.destination_images?.[0];
-
           const image =
-            typeof firstImage === "object" && "destination_image" in firstImage
+            typeof firstImage === 'object' && 'destination_image' in firstImage
               ? firstImage.destination_image
-              : "";
+              : '';
 
           return (
-            <Link
-              to="/destinacionet"
-              className="group flex flex-col items-center gap-2 cursor-pointer"
+            <li
               key={destination.id}
+              className='w-[62%] shrink-0 snap-start sm:w-[38%] md:w-[28%] xl:w-[19%]'
             >
-              <div className="sm:w-[124px] sm:h-[124px] w-[104px] h-[104px] rounded-full p-[4px] bg-white shadow-md border border-blue-500 group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300 will-change-transform">
+              <Link
+                to='/destinacionet'
+                className='group relative flex aspect-[3/4] flex-col justify-end overflow-hidden rounded-[1.5rem] bg-ink text-white'
+              >
                 <Image
                   src={image}
                   alt={`${destination.country} ${destination.city}`}
-                  className="w-full h-full object-cover rounded-full group-hover:scale-105 transition-all duration-300 will-change-transform"
+                  loading={index < 5 ? 'eager' : 'lazy'}
+                  className='img-zoom absolute inset-0 h-full w-full object-cover'
                 />
-              </div>
-
-              <div className="text-center leading-tight">
-                <Text
-                  text={destination.city}
-                  className="capitalize text-gray-900"
-                  size="text-sm"
-                  font="font-semibold"
-                />
-
-                {destination.country && (
-                  <Text
-                    text={destination.country}
-                    className="capitalize text-gray-500 mt-[2px]"
-                    size="text-xs"
-                    font="font-medium"
-                  />
-                )}
-              </div>
-            </Link>
+                <div className='absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent' />
+                <div className='relative flex flex-col p-5'>
+                  <span className='font-display text-2xl font-medium capitalize leading-tight'>
+                    {destination.city}
+                  </span>
+                  {destination.country && (
+                    <span className='text-[11px] font-bold uppercase tracking-[0.2em] text-white/65'>
+                      {destination.country}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            </li>
           );
         })}
-      </div>
+      </ul>
 
-      <button
-        type="button"
-        className="min-w-9 h-9 flex items-center justify-center rounded-full bg-white border border-gray-200 shadow-sm cursor-pointer hover:bg-gray-50 hover:scale-105 transition-all duration-300"
-        onClick={next}
-      >
-        <ChevronRight />
-      </button>
+      <div className='flex items-center justify-end gap-2'>
+        <button
+          type='button'
+          aria-label='Destinacionet e mëparshme'
+          onClick={() => scroll(-1)}
+          className='flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink ring-1 ring-ink/10 transition-colors duration-200 hover:bg-ink hover:text-white'
+        >
+          <ChevronLeft size={20} />
+        </button>
+        <button
+          type='button'
+          aria-label='Destinacionet e radhës'
+          onClick={() => scroll(1)}
+          className='flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink ring-1 ring-ink/10 transition-colors duration-200 hover:bg-ink hover:text-white'
+        >
+          <ChevronRight size={20} />
+        </button>
+      </div>
     </div>
   );
 };

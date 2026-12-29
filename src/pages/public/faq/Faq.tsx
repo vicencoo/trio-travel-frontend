@@ -1,50 +1,67 @@
-import { Text } from "@/components/text";
+import { Link } from "react-router-dom";
 import { SEO } from "@/components/seo";
-import { ViewAllButton } from "@/components/viewAllButton";
 import { PAGE_SEO } from "@/seo/pages";
+import { PageHero } from "@/components/site";
 import { FAQ } from "../home/FAQ";
+import { FAQ_INFO } from "@/constants/faq";
+import { ArrowRight, MessageCircleMore } from "@/icons";
 
 export const Faq = () => {
   return (
     <>
       <SEO {...PAGE_SEO.faq} />
 
-      <div className="flex flex-col gap-10 pb-7 md:pb-20">
-        <div className="public-reveal relative w-full overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 py-12 md:py-20">
-          <div className="relative z-10 container mx-auto px-4 md:px-6 lg:px-8">
-            <div className="flex flex-col items-center text-center gap-6 md:gap-8 max-w-4xl mx-auto">
-              <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                Pyetjet më të Shpeshta
-              </h1>
-              <Text
-                text="Përgjigje për pyetjet që na bëni më shpesh rreth biletave të avionit, paketave turistike, vizave, sigurimeve dhe shërbimeve të tjera të Trio Travel & Immo në Vlorë."
-                size="text-base md:text-xl"
-                font="font-semibold"
-                className="text-white/95 leading-relaxed"
-              />
+      <PageHero
+        eyebrow="Qendra e ndihmës"
+        title="Pyetjet më të Shpeshta"
+        intro="Përgjigje për pyetjet që na bëni më shpesh rreth biletave të avionit, paketave turistike, vizave, sigurimeve dhe shërbimeve të tjera të Trio Travel & Immo në Vlorë."
+        image="/images/plane-ticket-cover.webp"
+        breadcrumbs={[
+          { label: "Kryefaqja", to: "/" },
+          { label: "Pyetje të shpeshta" },
+        ]}
+      />
+
+      <div className="container flex flex-col gap-14 pt-14 md:gap-20 md:pt-20">
+        <section className="grid gap-12 lg:grid-cols-[1fr_2fr] lg:gap-20">
+          <aside className="order-2 flex flex-col gap-5 lg:order-1 lg:sticky lg:top-28 lg:self-start">
+            <div className="flex flex-col gap-5 rounded-4xl bg-ink p-7 text-white md:p-8">
+              <span className="font-display text-4xl font-medium">
+                {FAQ_INFO.length}
+                <span className="ml-2 font-body text-sm font-semibold text-white/60">
+                  pyetje
+                </span>
+              </span>
+              <h2 className="font-display text-2xl font-medium">
+                Nuk e gjetët përgjigjen?
+              </h2>
+              <p className="text-sm leading-6 text-white/70">
+                Na kontaktoni dhe ekipi ynë do t'ju përgjigjet sa më shpejt.
+              </p>
+              <div className="flex flex-col gap-2">
+                <Link to="/contact" className="btn btn-primary group">
+                  Na Kontaktoni
+                  <ArrowRight
+                    size={16}
+                    className="transition-transform duration-300 group-hover:translate-x-1"
+                  />
+                </Link>
+                <a
+                  href="https://wa.me/355696900916"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-glass"
+                >
+                  <MessageCircleMore size={17} />
+                  WhatsApp
+                </a>
+              </div>
             </div>
+          </aside>
+          <div className="order-1 lg:order-2">
+            <FAQ />
           </div>
-        </div>
-
-        <div className="container flex flex-col gap-10">
-          <FAQ />
-
-          <div className="public-reveal flex flex-col items-center gap-4 text-center">
-            <Text
-              Tag="h2"
-              text="Nuk e gjetët përgjigjen?"
-              size="text-2xl"
-              font="font-medium"
-            />
-            <Text
-              text="Na kontaktoni dhe ekipi ynë do t'ju përgjigjet sa më shpejt."
-              size="text-sm"
-              font="font-medium"
-              className="text-gray-500"
-            />
-            <ViewAllButton text="Na Kontaktoni" path="/contact" />
-          </div>
-        </div>
+        </section>
       </div>
     </>
   );

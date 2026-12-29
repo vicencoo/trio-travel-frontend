@@ -1,6 +1,4 @@
-import { Text } from '@/components/text';
 import { FAQ_INFO } from '@/constants/faq';
-import { AddIcon, Close } from '@/icons';
 import { useEffect, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 
@@ -40,66 +38,67 @@ export const FAQ = ({ items = FAQ_INFO }: FAQProps) => {
       prev.includes(id) ? prev.filter((i) => i !== id) : [...prev, id],
     );
   return (
-    <div className='public-reveal flex border-2 flex-col rounded-lg select-none'>
+    <div className='public-reveal flex flex-col divide-y divide-ink/[0.08] border-y border-ink/[0.08]'>
       {items.map((faq, index) => {
         const questionNumber =
           index + 1 < 10 ? `0${index + 1}` : `${index + 1}`;
+        const isOpen = openQuestions.includes(faq.id);
+        const panelId = `${faq.slug}-answer`;
         return (
-          <div
-            id={faq.slug}
-            onClick={() => toggleQuestions(faq.id)}
-            className={`border-b-2 last:border-b-0 py-5 md:px-10 px-2 transition-all duration-300 ease-in-out ${
-              openQuestions.includes(faq.id)
-                ? 'bg-blue-50'
-                : 'bg-white hover:bg-gray-50'
-            }`}
-            key={faq.id}
-          >
-            <div className='flex items-center w-full justify-between'>
-              <span className='flex items-center md:gap-10 gap-2'>
-                <Text
-                  text={questionNumber}
-                  size='sm:text-3xl text-xl'
-                  font='font-bold'
-                />
-                <Text
-                  Tag='h3'
-                  text={faq.question}
-                  size='sm:text-lg text-sm'
-                  font='font-bold'
-                />
-              </span>
-
-              <span
-                className={`w-9 h-9 min-w-9 min-h-9 flex-shrink-0 rounded-lg
-                flex items-center justify-center cursor-pointer
-                transition-all duration-300 ease-in-out transform
-                ${
-                  openQuestions.includes(faq.id)
-                    ? 'bg-gray-950 text-white rotate-90'
-                    : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                }`}
+          <div id={faq.slug} key={faq.id} className='scroll-mt-28'>
+            <h3>
+              <button
+                type='button'
+                onClick={() => toggleQuestions(faq.id)}
+                aria-expanded={isOpen}
+                aria-controls={panelId}
+                className='group flex w-full items-start gap-4 py-6 text-left md:gap-8 md:py-7'
               >
-                {openQuestions.includes(faq.id) ? (
-                  <Close fontSize='small' />
-                ) : (
-                  <AddIcon />
-                )}
-              </span>
-            </div>
+                <span
+                  className={`pt-1 font-display text-sm tabular-nums transition-colors duration-300 md:text-base ${
+                    isOpen ? 'text-brand' : 'text-ink-400'
+                  }`}
+                >
+                  {questionNumber}
+                </span>
+                <span
+                  className={`flex-1 text-[17px] font-semibold leading-snug transition-colors duration-300 md:text-xl md:font-display md:font-medium ${
+                    isOpen ? 'text-ink' : 'text-ink-800 group-hover:text-ink'
+                  }`}
+                >
+                  {faq.question}
+                </span>
+                <span
+                  aria-hidden='true'
+                  className={`relative mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ${
+                    isOpen
+                      ? 'bg-brand text-white'
+                      : 'bg-white text-ink ring-1 ring-ink/10 group-hover:ring-ink/30'
+                  }`}
+                >
+                  <span className='absolute h-[1.5px] w-3.5 rounded bg-current' />
+                  <span
+                    className={`absolute h-3.5 w-[1.5px] rounded bg-current transition-transform duration-300 ${
+                      isOpen ? 'scale-y-0' : 'scale-y-100'
+                    }`}
+                  />
+                </span>
+              </button>
+            </h3>
             <div
-              className={`overflow-hidden transition-all duration-500 ease-in-out ${
-                openQuestions.includes(faq.id)
-                  ? 'max-h-96 opacity-100 mt-5'
-                  : 'max-h-0 opacity-0 mt-0'
+              id={panelId}
+              role='region'
+              className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${
+                isOpen
+                  ? 'grid-rows-[1fr] opacity-100'
+                  : 'grid-rows-[0fr] opacity-0'
               }`}
             >
-              <Text
-                text={faq.answer}
-                size='sm:text-sm text-xs'
-                font='font-medium'
-                className='border-t border-gray-300 -mx-10 px-10 pt-4 text-gray-600 block'
-              />
+              <div className='overflow-hidden'>
+                <p className='max-w-3xl pb-7 pl-10 pr-12 text-[15px] leading-7 text-ink-600 md:pl-[4.5rem]'>
+                  {faq.answer}
+                </p>
+              </div>
             </div>
           </div>
         );

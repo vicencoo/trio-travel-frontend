@@ -1,14 +1,8 @@
 import { useLocation } from "react-router-dom";
-import { Card } from "@/components/card";
-import { IconBox } from "@/components/iconBox";
-import { Text } from "@/components/text";
-import { Button } from "@/components/button";
-import {
-  InstagramIcon,
-  LocalPhoneIcon,
-  RealEstateAgentOutlined,
-  WhatsAppIcon,
-} from "@/icons";
+import { Instagram, MessageCircleMore, Phone } from "@/icons";
+
+const rowClass =
+  "group flex w-full items-center gap-4 rounded-2xl bg-ivory px-4 py-3.5 ring-1 ring-ink/[0.06] transition-colors duration-300 hover:bg-white hover:ring-ink/20";
 
 export const ContactAgency = () => {
   const location = useLocation();
@@ -19,89 +13,63 @@ export const ContactAgency = () => {
 ${currentUrl}
     `,
   );
+
   return (
-    <Card bgColor="bg-blue-50">
-      <div className="flex items-center gap-3">
-        <IconBox
-          bgColor="bg-gradient-to-br from-sky-500 to-blue-700"
-          size="min-w-14 max-w-14 h-14"
-          icon={<RealEstateAgentOutlined className="text-white" />}
-        />
+    <div className="flex flex-col gap-5 rounded-4xl bg-white p-6 ring-1 ring-ink/[0.07] shadow-soft md:p-7">
+      <div className="flex flex-col gap-1.5">
+        <span className="eyebrow">Trio Travel & Immo</span>
+        <h2 className="font-display text-2xl font-medium text-ink">
+          Të interesuar për këtë pronë?
+        </h2>
+        <p className="text-sm leading-6 text-ink-500">
+          Kontaktoni agjencinë tonë për më shumë informacion
+        </p>
+      </div>
 
-        <div className="flex flex-col gap-1">
-          <Text
-            text={"Të interesuar për këtë pronë?"}
-            size="md:text-base text-lg"
-            font="font-semibold font-serif"
-            className="text-gray-800"
-          />
-          <Text
-            text={"Kontaktoni agjencinë tonë për më shumë informacion"}
-            size="text-sm"
-            font="font-medium"
-            className="text-gray-600"
-          />
-        </div>
-      </div>
-      <div
-        className="flex items-center cursor-pointer gap-5 w-full border border-blue-200 bg-white/80 px-4 py-3 rounded-lg hover:scale-105 hover:border-blue-400 transition-all duration-300 will-change-transform"
-        onClick={() => (window.location.href = "tel:+355696900916")}
+      <a
+        href={`https://wa.me/355696900916?text=${contactMessage}`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="btn btn-primary w-full"
       >
-        <IconBox
-          bgColor="bg-gradient-to-br from-sky-500 to-blue-700"
-          size="w-12 h-12"
-          icon={<LocalPhoneIcon className="text-white" />}
-        />
-        <div className="flex flex-col gap-1">
-          <Text
-            text={"TELEFONO TANI"}
-            size="text-sm"
-            className="text-gray-600"
-          />
-          <Text text={"+355 69 690 0916"} font="font-medium" />
-        </div>
-      </div>
-      <div
-        className="flex items-center gap-5 cursor-pointer w-full border border-blue-200 bg-white/80 px-4 py-3 rounded-lg hover:scale-105 hover:border-blue-400 transition-all duration-300 will-change-transform"
-        onClick={() => window.open("https://instagram.com/trio_travel_immo_/")}
-      >
-        <IconBox
-          bgColor="bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF]"
-          size="w-12 h-12"
-          icon={<InstagramIcon className="text-white" />}
-        />
-        <div className="flex flex-col gap-1">
-          <Text
-            text={"SHIKO INSTAGRAMIN"}
-            size="text-sm"
-            className="text-gray-600"
-          />
-          <Text text={"trio_travel_immo_"} font="font-medium" />
-        </div>
-      </div>
-      <Button
-        name="kontakto agjencinë"
-        padding="17px"
-        endIcon={<WhatsAppIcon />}
-        border="transparent"
-        borderHover="transparent"
-        color="white"
-        bgColor="#16a34a"
-        bgHover="#15803d"
-        onClick={() =>
-          window.open(`https://wa.me/355696900916?text=${contactMessage}`)
-        }
-      />
+        <MessageCircleMore size={18} />
+        Kontakto agjencinë
+      </a>
 
-      <span className="flex w-full justify-center items-center gap-2 border-t pt-4 border-gray-300 ">
-        <div className="w-3 h-3 rounded-full bg-green-500 animate-pulse" />
-        <Text
-          text={"Në dispozicion cdo ditë , 9:00 - 21:00"}
-          size="text-sm"
-          font="font-medium"
-          className="text-gray-600"
-        />
+      <div className="flex flex-col gap-2">
+        <a href="tel:+355696900916" className={rowClass}>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ink text-white">
+            <Phone size={17} />
+          </span>
+          <span className="flex flex-col">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-500">
+              Telefono tani
+            </span>
+            <span className="font-semibold text-ink">+355 69 690 0916</span>
+          </span>
+        </a>
+        <a
+          href="https://instagram.com/trio_travel_immo_/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className={rowClass}
+        >
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-[#F58529] via-[#DD2A7B] to-[#8134AF] text-white">
+            <Instagram size={17} />
+          </span>
+          <span className="flex flex-col">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-500">
+              Shiko Instagramin
+            </span>
+            <span className="font-semibold text-ink">trio_travel_immo_</span>
+          </span>
+        </a>
+      </div>
+
+      <span className="flex items-center justify-center gap-2 border-t border-ink/[0.08] pt-4 text-[13px] font-medium text-ink-500">
+        <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
+        Në dispozicion cdo ditë , 9:00 - 21:00
       </span>
-    </Card>
+    </div>
   );
 };

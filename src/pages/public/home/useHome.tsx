@@ -25,8 +25,12 @@ export const useHome = () => {
 
   const getDestinations = async () => {
     try {
-      const res = await destinationServices.getAll();
-      if (res.data) setDestinations(res.data);
+      const res = await destinationServices.getAll({ limit: 12 });
+      // The endpoint returns { destinations, pagination }; older responses
+      // were a plain array
+      const data = res.data;
+      const list = Array.isArray(data) ? data : data?.destinations;
+      if (Array.isArray(list)) setDestinations(list);
     } catch (err) {
       console.error(err);
     }

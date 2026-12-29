@@ -11,7 +11,17 @@
 
     <meta name="geo.region" content="AL" />
     <meta name="geo.country" content="Albania" />
-    <meta name="theme-color" content="#dc2626" />
+    <meta name="theme-color" content="#c8161d" />
+
+    <!-- Fonts load without blocking the first paint -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..600&family=Manrope:wght@400..700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
 
     <!-- Title, meta, Open Graph and schema.org tags come from src/seo:
          the home page's are written here at build time (vite.config.ts) and

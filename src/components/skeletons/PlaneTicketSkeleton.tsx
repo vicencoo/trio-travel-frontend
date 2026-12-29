@@ -1,58 +1,18 @@
-import { Box, Skeleton } from '@mui/material';
-
-export const PlaneTicketSkeleton = () => {
-  return (
-    <Box className='flex w-full h-[250px] relative overflow-hidden border border-gray-300 rounded-3xl'>
-      <Skeleton
-        variant='rectangular'
-        animation={'wave'}
-        className='flex w-1/2 h-full'
-        height='100%'
-      />
-      <Box className='absolute right-0 h-full bg-white w-3/5 rounded-l-3xl overflow-hidden px-7 py-5 flex flex-col justify-between'>
-        <Box className='flex flex-col gap-1'>
-          <Box className='flex w-full items-center gap-2'>
-            <Skeleton variant='text' width={60} animation={'pulse'} />
-            <Skeleton
-              variant='rectangular'
-              width='100%'
-              height={2}
-              animation={'wave'}
-            />
-            <Skeleton variant='text' width={60} animation={'pulse'} />
-          </Box>
-          <Box className='flex w-full items-center justify-between'>
-            <Skeleton
-              variant='text'
-              width={70}
-              animation={'wave'}
-              height={35}
-            />
-            <Skeleton
-              variant='text'
-              width={30}
-              animation={'wave'}
-              height={35}
-            />
-            <Skeleton
-              variant='text'
-              width={70}
-              animation={'wave'}
-              height={35}
-            />
-          </Box>
-        </Box>
-
-        <Box className='flex flex-col gap-1'>
-          <Skeleton variant='text' width={100} height={20} />
-          <Box className='flex items-end gap-1'>
-            <Skeleton variant='text' width={40} height={50} />
-            <Skeleton variant='text' width={35} height={25} />
-          </Box>
-        </Box>
-
-        <Skeleton variant='rounded' width='100%' height={35} />
-      </Box>
-    </Box>
-  );
-};
+export const PlaneTicketSkeleton = () => (
+  <div
+    className='flex w-full flex-col overflow-hidden rounded-[1.75rem] bg-white ring-1 ring-ink/[0.07] sm:h-[250px] sm:flex-row'
+    aria-hidden='true'
+  >
+    <div className='h-48 animate-pulse bg-ink-100 sm:h-auto sm:w-[38%]' />
+    <div className='flex flex-1 flex-col justify-between gap-6 p-7'>
+      <div className='flex flex-col gap-3'>
+        <div className='h-3 w-full animate-pulse rounded-full bg-ink-100' />
+        <div className='h-8 w-3/4 animate-pulse rounded-full bg-ink-100' />
+      </div>
+      <div className='flex items-end justify-between'>
+        <div className='h-9 w-1/3 animate-pulse rounded-full bg-ink-100' />
+        <div className='h-10 w-40 animate-pulse rounded-full bg-ink-100' />
+      </div>
+    </div>
+  </div>
+);

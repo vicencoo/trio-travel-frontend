@@ -1,24 +1,10 @@
-import { Box, Skeleton } from '@mui/material';
-
-export const PackageCardSkeleton = () => {
-  return (
-    <Box className='flex flex-col border h-[440px] rounded-3xl overflow-hidden relative bg-gray-200'>
-      <Box className='bg-white h-[210px] rounded-t-3xl absolute bottom-0  border w-full px-5 py-4 flex flex-col justify-between overflow-hidden'>
-        <Skeleton width='80%' height={30} animation={'wave'} />
-        <Box className='flex flex-col gap-3'>
-          <Box className='flex w-full items-center justify-between'>
-            <Skeleton width={120} variant='text' animation={'wave'} />
-            <Skeleton width={80} variant='circular' />
-          </Box>
-
-          <Skeleton width={90} variant='text' animation={'wave'} />
-
-          <Box className='flex w-full items-center justify-between'>
-            <Skeleton width='55%' variant='text' animation={'wave'} />
-            <Skeleton width={100} variant='circular' />
-          </Box>
-        </Box>
-      </Box>
-    </Box>
-  );
-};
+export const PackageCardSkeleton = () => (
+  <div
+    className='relative flex aspect-[4/5] w-full animate-pulse flex-col justify-end gap-3 overflow-hidden rounded-[1.75rem] bg-ink-100 p-6 sm:aspect-[3/4]'
+    aria-hidden='true'
+  >
+    <div className='h-3 w-1/3 rounded-full bg-white/70' />
+    <div className='h-7 w-4/5 rounded-full bg-white/70' />
+    <div className='mt-3 h-8 w-full rounded-full bg-white/50' />
+  </div>
+);

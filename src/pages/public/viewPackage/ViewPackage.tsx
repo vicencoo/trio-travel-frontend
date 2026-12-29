@@ -1,21 +1,11 @@
 import { useViewPackage } from "./useViewPackage";
-import { Link, Navigate } from "react-router-dom";
-import { InfoItem } from "./InfoItem";
+import { Navigate } from "react-router-dom";
 import { Spinner } from "@/components/spinner";
-import { Text } from "@/components/text";
-import { Card } from "@/components/card";
 import { formattedPrice } from "@/utils/formattedPrice";
-import { Button } from "@/components/button";
 
-import {
-  AirlineSeatIndividualSuiteOutlined,
-  ArrowBack,
-  CalendarMonthOutlined,
-  LocationOnOutlined,
-  RestaurantMenuOutlined,
-  Share2,
-  WhatsAppIcon,
-} from "@/icons";
+import { CalendarDays, Hotel, MapPin, Utensils, WhatsAppIcon } from "@/icons";
+import { DetailTopBar, FactList, type Fact } from "@/components/site";
+import { formatAccommodation, formatMealPlan } from "@/utils/packageLabels";
 import { ViewImages } from "@/components/viewImages/ViewImages";
 import { useDisclosure } from "@/hooks/useDisclosure";
 import { ShareModal } from "@/components/shareModal/ShareModal";
@@ -70,196 +60,121 @@ ${currentUrl}
 Faleminderit! 
 `);
 
-  const formatMealPlan = (meal: string) => {
-    const mealPlans: Record<string, string> = {
-      ultraAllInclusive: "Ultra All Inclusive",
-      allInclusive: "All Inclusive",
-      breakfastDinner: "Mengjesi dhe Darka",
-      breakfastOnly: "Breakfast Only",
-    };
-    return mealPlans[meal] || meal;
-  };
+  const whatsapp = (text: string) => `https://wa.me/355696900916?text=${text}`;
 
-  const formatAccomodationPlan = (accomodation: string) => {
-    const accomodationPlans: Record<string, string> = {
-      threeStarHotel: "Hotel Me 3 Yje",
-      fourStarHotel: "Hotel Me 4 Yje",
-      fiveStarHotel: "Hotel Me 5 Yje",
-      resort: "Resort",
-    };
-    return accomodationPlans[accomodation] || accomodation;
-  };
+  const facts: Fact[] = [
+    {
+      icon: <CalendarDays size={17} />,
+      label: "Kohëzgjatja",
+      value: `${packageData?.duration && packageData?.duration + 1} ditë / ${packageData?.duration} netë`,
+    },
+    {
+      icon: <Hotel size={17} />,
+      label: "Akomodimi",
+      value: formatAccommodation(packageData?.accomodation || ""),
+    },
+    {
+      icon: <Utensils size={17} />,
+      label: "Vaktet e Përfshira",
+      value: formatMealPlan(packageData?.meal_included || ""),
+    },
+  ];
 
   return (
     <>
       {seo && <SEO {...seo} />}
 
-      <div className="flex flex-col gap-10 container pt-3 pb-20">
-        <div className="flex flex-col gap-3">
-          <div className="flex items-center w-full justify-between">
-            <Link
-              to="/paketa-turistike"
-              className="flex items-center cursor-pointer w-max text-gray-500 hover:underline hover:scale-110 hover:text-black transition-all duration-300 will-change-transform"
-            >
-              <ArrowBack fontSize="small" />
-              <Text text={"Kthehu Tek Paketat Turistike"} font="font-medium" />
-            </Link>
-            <div
-              className="flex items-center gap-1 hover:underline cursor-pointer hover:scale-105 transition-all duration-150 will-change-transform"
-              onClick={open}
-            >
-              <Share2 size={18} />
-              <Text
-                text={"Shpërndaj"}
-                font="font-medium"
-                className="hidden md:flex"
-              />
-            </div>
-          </div>
-
-          <div className="flex w-full justify-center">
-            {packageData && <ViewImages
-                images={packageData.package_images}
-                title={packageData.title}
-              />}
+      <div className="container flex flex-col gap-10 pt-5 md:gap-14 md:pt-8">
+        <div className="flex flex-col gap-6">
+          <DetailTopBar
+            backTo="/paketa-turistike"
+            backLabel="Kthehu Tek Paketat Turistike"
+            onShare={open}
+          />
+          <div className="flex max-w-4xl flex-col gap-4">
+            <span className="flex items-center gap-2 text-[12px] font-bold uppercase tracking-[0.18em] text-ink-500">
+              <MapPin size={15} className="text-brand" />
+              {packageData?.destination}
+            </span>
+            <h1 className="display-lg text-balance text-ink first-letter:uppercase">
+              {packageData?.title}
+            </h1>
           </div>
         </div>
-        <div className="grid md:grid-cols-3 grid-cols-1 gap-8">
-          <div className="flex flex-col gap-6 md:col-span-2">
-            <Card>
-              <h1 className="text-2xl md:text-4xl font-serif font-bold uppercase">
-                {packageData?.title}
-              </h1>
-              <span className="flex items-center gap-1">
-                <LocationOnOutlined
-                  fontSize="small"
-                  className="text-blue-600"
-                />
-                <Text
-                  text={packageData?.destination}
-                  size="text-lg"
-                  font="font-medium font-serif"
-                  className="tracking-wide uppercase"
-                />
-              </span>
-            </Card>
-            <Card>
-              <Text
-                text={"Përshkrimi"}
-                size="text-2xl"
-                font="font-serif font-semibold"
-              />
 
-              <Text
-                text={packageData?.description}
-                font="font-serif"
-                className="text-slate-700 leading-relaxed whitespace-pre-line"
-              />
-            </Card>
+        <ViewImages
+          images={packageData.package_images}
+          title={packageData.title}
+        />
+
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_380px] lg:gap-14">
+          <div className="flex flex-col gap-10">
+            <FactList facts={facts} columns={3} />
+            <section className="flex flex-col gap-4">
+              <h2 className="font-display text-3xl font-medium text-ink">
+                Përshkrimi
+              </h2>
+              <p className="whitespace-pre-line text-base leading-7 text-ink-700">
+                {packageData?.description}
+              </p>
+            </section>
           </div>
 
-          <div className="md:col-span-1 flex flex-col gap-5">
-            <Card bgColor="bg-gradient-to-b from-slate-900 to-slate-800">
-              <div className="flex flex-col text-center gap-4 pb-6 border-b border-slate-500">
-                <div className="flex justify-between items-center">
-                  <Text
-                    text={"DUKE FILLUAR NGA"}
-                    size="text-sm"
-                    font="font-medium"
-                    className="text-gray-300"
-                  />
-                  <Share2
-                    onClick={open}
-                    className="cursor-pointer text-white"
-                  />
-                </div>
-                <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-bold font-serif text-gray-100">
-                    €{formattedPrice(Number(packageData?.price))}
-                  </span>
-                  <span className="text-lg font-medium text-gray-300">
+          <aside className="flex flex-col gap-4 lg:sticky lg:top-28 lg:self-start">
+            <div className="flex flex-col gap-6 rounded-4xl bg-ink p-6 text-white md:p-7">
+              <div className="flex flex-col gap-1 border-b border-white/10 pb-6">
+                <span className="text-[11px] font-bold uppercase tracking-[0.18em] text-white/55">
+                  Duke filluar nga
+                </span>
+                <span className="font-display text-5xl font-medium">
+                  €{formattedPrice(Number(packageData?.price))}
+                  <span className="ml-2 font-body text-base font-medium text-white/55">
                     /personi
                   </span>
-                </div>
+                </span>
               </div>
-              <div className="flex flex-col gap-3">
-                {/* Kohezgjatja */}
-                <InfoItem
-                  icon={
-                    <CalendarMonthOutlined
-                      className="text-blue-500"
-                      fontSize="small"
-                    />
-                  }
-                  label="Kohëzgjatja"
-                  value={`${packageData?.duration && packageData?.duration + 1} ditë / ${packageData?.duration} netë`}
-                />
+              <ul className="flex flex-col gap-3 text-sm text-white/75">
+                {facts.map((fact) => (
+                  <li
+                    key={fact.label}
+                    className="flex items-center justify-between gap-3"
+                  >
+                    <span>{fact.label}</span>
+                    <span className="text-right font-semibold text-white">
+                      {fact.value}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <a
+                href={whatsapp(reserveMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-primary w-full"
+              >
+                Rezervo tani
+              </a>
+            </div>
 
-                {/* Akomodimi */}
-                <InfoItem
-                  icon={
-                    <AirlineSeatIndividualSuiteOutlined
-                      className="text-blue-500"
-                      fontSize="small"
-                    />
-                  }
-                  label="Akomodimi"
-                  value={formatAccomodationPlan(
-                    packageData?.accomodation || "",
-                  )}
-                />
-
-                {/* Included */}
-                <InfoItem
-                  icon={
-                    <RestaurantMenuOutlined
-                      className="text-blue-500"
-                      fontSize="small"
-                    />
-                  }
-                  label="Vaktet e Përfshira"
-                  value={formatMealPlan(packageData?.meal_included || "")}
-                />
-              </div>
-              <Button
-                name="rezervo tani"
-                bgHover="#2563eb"
-                borderHover="#1d4ed8"
-                onClick={() =>
-                  window.open(
-                    `https://wa.me/355696900916?text=${reserveMessage}`,
-                  )
-                }
-              />
-            </Card>
-
-            {/* Kontact */}
-            <Card bgColor="bg-blue-100" borderColor="border-blue-200">
-              <Text text={"Keni nevojë për ndihmë?"} font="font-medium" />
-              <Text
-                text={
-                  "Ne jemi këtu gjithmonë për tju ndihmuar. Mos nguroni të na kontaktoni."
-                }
-                size="text-sm"
-                font="font-medium"
-                className="text-gray-600 "
-              />
-              <Button
-                name="na kontaktoni"
-                endIcon={<WhatsAppIcon />}
-                border="transparent"
-                borderHover="transparent"
-                color="white"
-                bgColor="#16a34a"
-                bgHover="#15803d"
-                onClick={() =>
-                  window.open(
-                    `https://wa.me/355696900916?text=${contactMessage}`,
-                  )
-                }
-              />
-            </Card>
-          </div>
+            <div className="flex flex-col gap-4 rounded-4xl bg-white p-6 ring-1 ring-ink/[0.07]">
+              <span className="font-display text-xl font-medium text-ink">
+                Keni nevojë për ndihmë?
+              </span>
+              <p className="text-sm leading-6 text-ink-500">
+                Ne jemi këtu gjithmonë për tju ndihmuar. Mos nguroni të na
+                kontaktoni.
+              </p>
+              <a
+                href={whatsapp(contactMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp w-full"
+              >
+                <WhatsAppIcon fontSize="small" />
+                Na kontaktoni
+              </a>
+            </div>
+          </aside>
         </div>
         {slug && <ShareModal isOpen={isOpen} close={close} path={shareUrl} />}
       </div>

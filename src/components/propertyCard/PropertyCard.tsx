@@ -1,14 +1,8 @@
 import { Link } from "react-router-dom";
 import { Image } from "../image";
-import { Text } from "../text";
 import type { PropertyCardProps } from "./types";
 import { formatPropertyPrice } from "@/utils/currency";
-import {
-  BathtubOutlinedIcon,
-  HotelOutlinedIcon,
-  LocationOnOutlined,
-  SquareFootOutlinedIcon,
-} from "@/icons";
+import { ArrowUpRight, Bath, BedDouble, MapPin, Ruler } from "@/icons";
 import { createSlug } from "@/utils/createSlug";
 
 export const PropertyCard = ({ property, index }: PropertyCardProps) => {
@@ -20,127 +14,92 @@ export const PropertyCard = ({ property, index }: PropertyCardProps) => {
 
   const slug = createSlug(property.title, property.id);
   const propertyPath = `/pronat/${slug}`;
-  const cardClassName = `public-reveal group flex w-full ${property.availability !== "available" ? "cursor-not-allowed" : "cursor-pointer"}  flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl will-change-transform`;
+  const isAvailable = property.availability === "available";
+  const isRent = property.listing_type === "rent";
+
+  const cardClassName = `public-reveal group flex w-full flex-col gap-4 ${
+    isAvailable ? "cursor-pointer" : "cursor-not-allowed"
+  }`;
+
+  const specs = [
+    property.bedrooms
+      ? { icon: BedDouble, label: `${property.bedrooms} dhoma` }
+      : null,
+    property.toilets
+      ? { icon: Bath, label: `${property.toilets} banjo` }
+      : null,
+    property.space ? { icon: Ruler, label: `${property.space} m²` } : null,
+  ].filter((spec) => spec !== null);
 
   const content = (
     <>
-      {property.availability !== "available" && (
-        <>
-          <div className="absolute inset-0 bg-black/40 z-[9998]" />
-
-          <div className="absolute inset-0 z-[9999] pointer-events-none">
-            <div className="absolute top-8 -right-10 -rotate-[-35deg] bg-red-600 text-white text-[10px] font-bold w-[180px] py-1 shadow-md uppercase tracking-wider text-center">
-              {property.availability === "sold"
-                ? "E SHITUR"
-                : "E DHËNË ME QIRA"}
-            </div>
-          </div>
-        </>
-      )}
-
-      <div className="relative w-full aspect-[4/3] overflow-hidden">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] bg-sand">
         <Image
           src={image}
           alt={property.title}
           loading={index < 3 ? "eager" : "lazy"}
           priority={index < 3 ? "high" : "auto"}
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-110 will-change-transform"
+          className={`img-zoom h-full w-full object-cover ${
+            isAvailable ? "" : "grayscale-[50%]"
+          }`}
         />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/35 via-transparent to-transparent" />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent" />
+        {isAvailable ? (
+          <span className="chip absolute left-4 top-4 bg-white/95 text-ink shadow-sm backdrop-blur">
+            <span
+              className={`h-1.5 w-1.5 rounded-full ${isRent ? "bg-ink-500" : "bg-brand"}`}
+            />
+            {isRent ? "Me Qira" : "Në Shitje"}
+          </span>
+        ) : (
+          <div className="absolute inset-0 flex items-center justify-center bg-ink/45">
+            <span className="chip bg-brand px-4 py-1.5 text-[11px] uppercase tracking-[0.18em] text-white shadow-lg">
+              {property.availability === "sold"
+                ? "E Shitur"
+                : "E Dhënë Me Qira"}
+            </span>
+          </div>
+        )}
 
-        {property.availability === "available" && (
-          <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-blue-700 shadow-sm backdrop-blur-sm">
-            {property.listing_type === "rent" ? "Me Qira" : "Në Shitje"}
+        {isAvailable && (
+          <span className="absolute bottom-4 right-4 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-white text-ink opacity-0 shadow-lg transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
+            <ArrowUpRight size={18} />
           </span>
         )}
       </div>
 
-      <div className="flex flex-1 flex-col justify-between px-5 py-5">
-        <div className="space-y-4">
-          <Text
-            text={property?.title}
-            size="text-lg md:text-xl"
-            font="font-bold"
-            className="line-clamp-2 capitalize text-gray-900"
-          />
+      <div className="flex flex-1 flex-col gap-3 px-1">
+        <span className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.16em] text-ink-500">
+          <MapPin size={13} className="text-brand" />
+          <span className="capitalize">{`${property?.city}, Shqipëri`}</span>
+        </span>
 
-          <div className="flex items-center gap-2 text-gray-500">
-            <LocationOnOutlined fontSize="inherit" className="text-gray-400" />
-            <Text
-              text={`${property?.city}, Shqipëri`}
-              size="text-sm"
-              font="font-medium"
-              className="capitalize text-gray-500"
-            />
-          </div>
+        <h3 className="line-clamp-2 font-display text-xl font-medium leading-snug text-ink first-letter:uppercase transition-colors duration-200 group-hover:text-brand md:text-[1.35rem]">
+          {property?.title}
+        </h3>
 
-          <div className="flex items-center gap-4 border-t border-gray-100 pt-4 text-gray-600">
-            {property.bedrooms && (
-              <span className="flex items-center gap-1.5">
-                <HotelOutlinedIcon
-                  fontSize="inherit"
-                  className="text-gray-400"
-                />
-                <Text
-                  text={`${property.bedrooms} dhoma`}
-                  size="text-sm"
-                  font="font-medium"
-                  className="text-gray-500"
-                />
-              </span>
-            )}
+        {specs.length > 0 && (
+          <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-medium text-ink-600">
+            {specs.map(({ icon: Icon, label }) => (
+              <li key={label} className="flex items-center gap-1.5">
+                <Icon size={15} className="text-ink-400" />
+                {label}
+              </li>
+            ))}
+          </ul>
+        )}
 
-            {property.toilets && (
-              <span className="flex items-center gap-1.5">
-                <BathtubOutlinedIcon
-                  fontSize="inherit"
-                  className="text-gray-400"
-                />
-                <Text
-                  text={`${property.toilets} banjo`}
-                  size="text-sm"
-                  font="font-medium"
-                  className="text-gray-500"
-                />
-              </span>
-            )}
-
-            {property.space && (
-              <span className="flex items-center gap-1.5">
-                <SquareFootOutlinedIcon
-                  fontSize="inherit"
-                  className="text-gray-400"
-                />
-                <Text
-                  size="text-sm"
-                  font="font-medium"
-                  className="text-gray-500"
-                >
-                  {property.space} m<sup>2</sup>
-                </Text>
-              </span>
-            )}
-          </div>
-        </div>
-
-        <div className="mt-5 flex items-center justify-between border-t border-gray-100 pt-4">
+        <div className="mt-auto flex items-end justify-between gap-3 border-t border-ink/[0.08] pt-4">
           <div className="flex flex-col">
-            <Text
-              text={property.listing_type === "rent" ? "Çmimi / muaj" : "Çmimi"}
-              size="text-sm"
-              font="font-medium"
-              className="text-gray-500"
-            />
-            <Text
-              text={formatPropertyPrice(property.price, property.currency)}
-              size="text-2xl"
-              font="font-semibold font-serif"
-              className="text-blue-700"
-            />
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-400">
+              {isRent ? "Çmimi / muaj" : "Çmimi"}
+            </span>
+            <span className="font-display text-2xl font-medium text-ink">
+              {formatPropertyPrice(property.price, property.currency)}
+            </span>
           </div>
-
-          <span className="inline-flex items-center justify-center text-nowrap rounded-md border border-[#1d4ed8] bg-white px-6 py-2 text-sm font-medium capitalize text-[#1d4ed8] transition-colors duration-200 group-hover:bg-[#1d4ed8] group-hover:text-white">
+          <span className="text-sm font-semibold text-ink underline decoration-brand/40 decoration-2 underline-offset-[6px] transition-colors duration-200 group-hover:text-brand group-hover:decoration-brand">
             Shiko Pronën
           </span>
         </div>
@@ -148,7 +107,7 @@ export const PropertyCard = ({ property, index }: PropertyCardProps) => {
     </>
   );
 
-  if (property.availability !== "available") {
+  if (!isAvailable) {
     return <div className={cardClassName}>{content}</div>;
   }
 

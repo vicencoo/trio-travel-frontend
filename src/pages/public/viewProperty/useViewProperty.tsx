@@ -5,10 +5,16 @@ import { propertyService } from '@/services/propertyServices';
 
 export const useViewProperty = () => {
   const { slug } = useParams();
-  const [property, setProperty] = useState<Property | null>(null);
+  // The result is kept with the id it was loaded for: this page stays mounted
+  // when the menu links to another one, and must never show the old data there
+  const [loaded, setLoaded] = useState<{
+    id: string | undefined;
+    data: Property | null;
+  } | null>(null);
   const [index, setIndex] = useState<number>(0);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
   const id = slug?.split('-').pop();
+  const isLoading = loaded === null || loaded.id !== id;
+  const property = isLoading ? null : loaded.data;
 
   const images = property?.property_images || [];
 
@@ -21,18 +27,26 @@ export const useViewProperty = () => {
   };
 
   useEffect(() => {
-    const getProperty = async () => {
+    let isCurrent = true;
+
+    const load = async () => {
+      let data: Property | null = null;
       try {
         const res = await propertyService.getOne(Number(id));
-
-        if (res.data) setProperty(res.data);
+        data = res.data ?? null;
       } catch (err) {
         console.error('Getting property error', err);
-      } finally {
-        setIsLoading(false);
       }
+      // Ignore a slow answer for a page the visitor already left
+      if (!isCurrent) return;
+      setIndex(0);
+      setLoaded({ id, data });
     };
-    getProperty();
+    load();
+
+    return () => {
+      isCurrent = false;
+    };
   }, [id]);
 
   return {

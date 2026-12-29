@@ -122,7 +122,7 @@ export const HomeBannerSlider = ({
 
   return (
     <section
-      className={`public-reveal group relative w-full [contain:inline-size] h-[70svh] min-h-[480px] max-h-[620px] md:h-[65vh] md:min-h-[460px] md:max-h-[600px] overflow-hidden rounded-2xl md:rounded-3xl shadow-xl select-none touch-pan-y ${
+      className={`group relative w-full [contain:inline-size] h-[78svh] min-h-[540px] max-h-[720px] md:h-[76vh] md:min-h-[560px] md:max-h-[740px] overflow-hidden bg-ink select-none touch-pan-y ${
         isLooping ? (isDragging ? "cursor-grabbing" : "cursor-grab") : ""
       }`}
       aria-roledescription="carousel"
@@ -164,11 +164,11 @@ export const HomeBannerSlider = ({
       </div>
 
       {isLooping && (
-        <>
+        <div className="container pointer-events-none absolute inset-x-0 bottom-16 flex items-center justify-center gap-4 md:bottom-24 md:justify-start">
           <button
             type="button"
             onClick={() => move(-1)}
-            className="absolute left-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/30 p-2 text-white backdrop-blur-md transition-all duration-200 hover:bg-black/60 md:flex md:opacity-0 md:group-hover:opacity-100"
+            className="pointer-events-auto hidden h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/30 backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-ink md:flex"
             aria-label="Oferta e mëparshme"
           >
             <ChevronLeft size={22} />
@@ -176,29 +176,29 @@ export const HomeBannerSlider = ({
           <button
             type="button"
             onClick={() => move(1)}
-            className="absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-full bg-black/30 p-2 text-white backdrop-blur-md transition-all duration-200 hover:bg-black/60 md:flex md:opacity-0 md:group-hover:opacity-100"
+            className="pointer-events-auto hidden h-12 w-12 items-center justify-center rounded-full bg-white/10 text-white ring-1 ring-white/30 backdrop-blur-md transition-colors duration-200 hover:bg-white hover:text-ink md:flex"
             aria-label="Oferta e radhës"
           >
             <ChevronRight size={22} />
           </button>
 
-          <div className="absolute bottom-4 md:bottom-5 left-1/2 flex -translate-x-1/2 gap-2">
+          <div className="pointer-events-auto flex gap-2">
             {banners.map(({ id }, index) => (
               <button
                 key={id}
                 type="button"
                 onClick={() => goTo(index)}
-                className={`h-2 rounded-full transition-all duration-300 ${
+                className={`h-1.5 rounded-full transition-all duration-500 ${
                   index === current
-                    ? "w-8 bg-white"
-                    : "w-2 bg-white/50 hover:bg-white/80"
+                    ? "w-10 bg-white"
+                    : "w-4 bg-white/40 hover:bg-white/70"
                 }`}
                 aria-label={`Shko te oferta ${index + 1}`}
                 aria-current={index === current}
               />
             ))}
           </div>
-        </>
+        </div>
       )}
     </section>
   );

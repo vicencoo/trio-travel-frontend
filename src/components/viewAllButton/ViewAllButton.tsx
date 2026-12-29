@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Text } from '../text';
+import { ArrowRight } from '@/icons';
 import type { ViewAllButtonProps } from './types';
 
 export const ViewAllButton = ({
@@ -8,15 +8,14 @@ export const ViewAllButton = ({
   onClick,
   disabled,
 }: ViewAllButtonProps) => {
-  const className = `public-reveal flex items-center  text-white gap-2 rounded-full px-5 py-3 ${disabled ? 'bg-black/50' : 'hover:scale-105 transition-all duration-300 will-change-transform bg-black select-none'} `;
+  const className = 'public-reveal btn btn-dark group first-letter:uppercase';
   const content = (
     <>
-      <div className='grid grid-cols-3 gap-1'>
-        {Array.from({ length: 9 }).map((_, i) => (
-          <span key={i} className='block w-1 h-1 bg-white rounded-full' />
-        ))}
-      </div>
-      <Text text={text} font='font-medium' className='capitalize' />
+      <span className='first-letter:uppercase'>{text}</span>
+      <ArrowRight
+        size={16}
+        className='transition-transform duration-300 group-hover:translate-x-1'
+      />
     </>
   );
 
@@ -30,6 +29,7 @@ export const ViewAllButton = ({
 
   return (
     <button
+      type='button'
       className={className}
       disabled={disabled}
       onClick={onClick}
