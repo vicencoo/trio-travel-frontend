@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "@/icons";
+import { ArrowUpRight } from "@/icons";
 import type { ServiceCardProps } from "./types";
 
 export const ServiceCard = ({
@@ -12,20 +12,22 @@ export const ServiceCard = ({
   <Link
     to={path}
     onClick={onClick}
-    className="site-card group flex items-start gap-4 rounded-2xl border border-gray-200 bg-white p-5 transition-all duration-300 hover:-translate-y-0.5 hover:border-red-200 hover:shadow-lg"
+    className="site-card group flex h-full flex-col justify-between gap-8 rounded-[1.75rem] bg-white p-6 ring-1 ring-ink/[0.07] transition-[box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-lift md:p-7"
   >
-    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-red-50 text-red-600 transition-colors duration-300 group-hover:bg-red-600 group-hover:text-white">
-      <Icon size={20} />
-    </span>
-    <span className="flex flex-1 flex-col gap-1">
-      <span className="flex items-center justify-between gap-2 font-semibold text-gray-900">
-        {name}
-        <ArrowRight
-          size={16}
-          className="shrink-0 text-gray-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-red-600"
-        />
+    <span className="flex items-start justify-between">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-50 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+        <Icon size={20} />
       </span>
-      <span className="text-sm leading-6 text-gray-500">{summary}</span>
+      <ArrowUpRight
+        size={20}
+        className="text-ink-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brand"
+      />
+    </span>
+    <span className="flex flex-col gap-2">
+      <span className="font-display text-xl font-medium text-ink md:text-[1.4rem]">
+        {name}
+      </span>
+      <span className="text-sm leading-6 text-ink-500">{summary}</span>
     </span>
   </Link>
 );

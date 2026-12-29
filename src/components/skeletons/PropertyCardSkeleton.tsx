@@ -1,37 +1,11 @@
-import { Box, Skeleton } from '@mui/material';
-
-export const PropertyCardSkeleton = () => {
-  return (
-    <Box className='flex flex-col w-full h-[440px] rounded-lg overflow-hidden border border-gray-300'>
-      <Box className='relative w-full h-[230px]'>
-        <Skeleton
-          className='flex h-full'
-          width='100%'
-          height='100%'
-          animation={'wave'}
-          variant='rectangular'
-        />
-        <Skeleton
-          className='absolute top-2 left-2'
-          variant='rounded'
-          width={60}
-          height={20}
-        />
-      </Box>
-      <Box className='flex flex-col px-3 py-3 h-[210px] justify-between'>
-        <Skeleton variant='text' width='90%' height={45} animation={'wave'} />
-        <Skeleton variant='text' width='65%' height={30} animation={'wave'} />
-        <Box className='flex gap-5'>
-          <Skeleton variant='text' width='15%' height={30} animation={'wave'} />
-          <Skeleton variant='text' width='15%' height={30} animation={'wave'} />
-          <Skeleton variant='text' width='15%' height={30} animation={'wave'} />
-        </Box>
-        <Skeleton width='100%' height={3} />
-        <Box className='flex items-center w-full justify-between'>
-          <Skeleton width='40%' variant='text' height={45} />
-          <Skeleton width='40%' variant='rounded' height={40} />
-        </Box>
-      </Box>
-    </Box>
-  );
-};
+export const PropertyCardSkeleton = () => (
+  <div className='flex w-full flex-col gap-4' aria-hidden='true'>
+    <div className='aspect-[4/3] w-full animate-pulse rounded-[1.5rem] bg-ink-100' />
+    <div className='flex flex-col gap-3 px-1'>
+      <div className='h-3 w-1/3 animate-pulse rounded-full bg-ink-100' />
+      <div className='h-6 w-4/5 animate-pulse rounded-full bg-ink-100' />
+      <div className='h-4 w-1/2 animate-pulse rounded-full bg-ink-100' />
+      <div className='mt-2 h-8 w-2/5 animate-pulse rounded-full bg-ink-100' />
+    </div>
+  </div>
+);

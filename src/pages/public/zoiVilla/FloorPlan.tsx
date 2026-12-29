@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import { Card } from "@/components/card";
 import { Close, Search } from "@/icons";
 
 type FloorPlanProps = {
@@ -24,13 +23,13 @@ export const FloorPlan = ({ src, alt }: FloorPlanProps) => {
   }, [isOpen]);
 
   return (
-    <Card>
+    <section className="flex flex-col gap-4">
       <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-medium">Planimetria</h2>
+        <h2 className="font-display text-3xl font-medium text-ink">Planimetria</h2>
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-700 hover:underline"
+          className="btn btn-outline btn-sm"
         >
           <Search size={15} />
           Zmadho
@@ -41,7 +40,7 @@ export const FloorPlan = ({ src, alt }: FloorPlanProps) => {
         type="button"
         onClick={() => setIsOpen(true)}
         aria-label="Hap planimetrinë në ekran të plotë"
-        className="group relative flex w-full items-center justify-center overflow-hidden rounded-2xl border border-gray-100 bg-white p-4 cursor-zoom-in"
+        className="group relative flex w-full cursor-zoom-in items-center justify-center overflow-hidden rounded-4xl bg-white p-6 ring-1 ring-ink/[0.07]"
       >
         <img
           src={src}
@@ -57,13 +56,13 @@ export const FloorPlan = ({ src, alt }: FloorPlanProps) => {
           aria-modal="true"
           aria-label={alt}
           onClick={() => setIsOpen(false)}
-          className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[10000] flex items-center justify-center bg-ink/90 p-4 backdrop-blur-sm"
         >
           <button
             type="button"
             onClick={() => setIsOpen(false)}
             aria-label="Mbyll"
-            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-gray-900 shadow-lg transition-transform hover:scale-110"
+            className="absolute right-4 top-4 flex h-11 w-11 items-center justify-center rounded-full bg-white text-ink shadow-lg transition-transform hover:scale-105"
           >
             <Close />
           </button>
@@ -75,6 +74,6 @@ export const FloorPlan = ({ src, alt }: FloorPlanProps) => {
           />
         </div>
       )}
-    </Card>
+    </section>
   );
 };

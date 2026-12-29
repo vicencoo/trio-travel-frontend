@@ -6,6 +6,7 @@ import { FlightOfferCard } from "@/components/flightOfferCard";
 import { StatisticsSection } from "./StatisticsSection";
 import { ServicesSection } from "./ServicesSection";
 import { Destinations } from "./Destinations";
+import { QuickLinks } from "./QuickLinks";
 import { FAQ } from "./FAQ";
 import { FAQ_INFO } from "@/constants/faq";
 import { ViewAllButton } from "@/components/viewAllButton";
@@ -15,6 +16,7 @@ import { PAGE_SEO } from "@/seo/pages";
 import { homePageBanners } from "@/constants/homePageBanners";
 import { HomeBannerSlider } from "@/components/homeBanners";
 import { ZoiVillaPromo } from "@/components/zoiVillaPromo";
+import { ContactBand } from "@/components/site";
 
 export const Home = () => {
   const {
@@ -24,29 +26,35 @@ export const Home = () => {
     destinations,
     propertiesLoading,
   } = useHome();
+
   return (
     <>
       <SEO {...PAGE_SEO.home} />
 
-      <div className="container flex flex-col md:gap-20 gap-14 md:mb-16 my-10">
-        {/* <Advertise /> */}
-        <HomeBannerSlider banners={homePageBanners} />
+      <HomeBannerSlider banners={homePageBanners} />
+
+      <div className="container flex flex-col gap-24 md:gap-32">
+        <QuickLinks />
+
+        <StatisticsSection />
 
         {propertiesLoading ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-            {Array.from({ length: 6 }).map((_, index) => (
+          <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3">
+            {Array.from({ length: 3 }).map((_, index) => (
               <PropertyCardSkeleton key={index} />
             ))}
           </div>
         ) : (
           properties?.properties &&
           properties.properties.length > 0 && (
-            <div className="flex flex-col gap-10">
+            <section className="flex flex-col gap-10 md:gap-12">
               <SectionHeader
+                eyebrow="Pasuri të paluajtshme"
                 title="Ofertat më të fundit për prona"
                 text="Shfleto pronat më të mira në treg"
+                action={{ text: "Shiko të gjitha pronat", path: "/pronat" }}
               />
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 md:grid-cols-3">
                 {properties.properties.map((property, index) => (
                   <PropertyCard
                     property={property}
@@ -55,25 +63,24 @@ export const Home = () => {
                   />
                 ))}
               </div>
-
-              <div className="flex w-full justify-center">
-                <ViewAllButton text="shiko te gjitha pronat" path="/pronat" />
-              </div>
-            </div>
+            </section>
           )
         )}
 
         <ZoiVillaPromo />
 
-        {/* <ChristmasBanner /> */}
-
         {packages?.packages && packages.packages.length > 0 && (
-          <div className="flex flex-col gap-10">
+          <section className="flex flex-col gap-10 md:gap-12">
             <SectionHeader
+              eyebrow="Udhëtime"
               title="Paketat tona turistike"
               text="Zbuloni eksperienca unike udhëtimi ose na kontaktoni për të krijuar paketën tuaj të personalizuar"
+              action={{
+                text: "Shiko të gjitha paketat",
+                path: "/paketa-turistike",
+              }}
             />
-            <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
               {packages.packages.map((packageItem, index) => (
                 <PackageCard
                   key={packageItem.id}
@@ -82,81 +89,23 @@ export const Home = () => {
                 />
               ))}
             </div>
-            <div className="flex justify-center w-full">
-              <ViewAllButton
-                text="Shiko Të Gjitha Paketat"
-                path="/paketa-turistike"
-              />
-            </div>
-          </div>
+          </section>
         )}
-
-        {/* <section className="grid grid-cols-1 overflow-hidden rounded-2xl bg-[#0f2f2f] text-white shadow-xl md:grid-cols-[1.05fr_0.95fr]">
-          <div className="flex flex-col justify-center gap-6 px-6 py-9 md:px-10 md:py-12">
-            <span className="w-max rounded-full bg-amber-300 px-4 py-1 text-sm font-semibold text-[#18302f]">
-              Destinacion i kërkuar
-            </span>
-
-            <div className="flex flex-col gap-3">
-              <h2 className="text-3xl font-semibold md:text-4xl">
-                Paketa turistike Turqi
-              </h2>
-              <p className="max-w-2xl text-base leading-7 text-white/85 md:text-lg">
-                Shikoni ofertat për Stamboll, Antalya, Bodrum dhe qytete të
-                tjera të Turqisë me hotele, fluturime dhe itinerare të
-                përshtatura për familje, çifte ose grupe.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 gap-3 text-sm text-white/90 sm:grid-cols-3">
-              <span className="flex items-center gap-2">
-                <Plane size={18} className="text-amber-300" />
-                Fluturime & hotele
-              </span>
-              <span className="flex items-center gap-2">
-                <MapPin size={18} className="text-amber-300" />
-                Antalya & Stamboll
-              </span>
-              <span className="flex items-center gap-2">
-                <BadgeCheck size={18} className="text-amber-300" />
-                Paketa me asistencë
-              </span>
-            </div>
-
-            <Link
-              to="/paketa-turistike-turqi"
-              className="inline-flex w-max items-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-[#0f2f2f] transition-all duration-200 hover:bg-amber-200"
-              aria-label="Shiko paketa turistike Turqi"
-            >
-              Shiko paketa turistike Turqi
-              <ArrowRightAlt fontSize="small" />
-            </Link>
-          </div>
-
-          <Link
-            to="/paketa-turistike-turqi"
-            className="relative block min-h-[260px] md:min-h-full"
-            aria-label="Paketa turistike Turqi"
-          >
-            <img
-              src="/images/packages.webp"
-              alt="Paketa turistike në Turqi"
-              loading="lazy"
-              className="absolute inset-0 h-full w-full object-cover"
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#0f2f2f]/65 via-transparent to-transparent md:bg-gradient-to-l" />
-          </Link>
-        </section> */}
 
         {planeTickets &&
           planeTickets?.totalTickets &&
           planeTickets?.totalTickets > 0 && (
-            <div className="flex flex-col gap-10">
+            <section className="flex flex-col gap-10 md:gap-12">
               <SectionHeader
+                eyebrow="Fluturime"
                 title="Ofertat e fluturimeve"
                 text="Gjeni ofertat më të mira të fluturimeve sipas destinacionit dhe datave tuaja të udhëtimit"
+                action={{
+                  text: "Shiko të gjitha ofertat",
+                  path: "/bileta-avioni",
+                }}
               />
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 {planeTickets.tickets &&
                   planeTickets.tickets.map((ticket, index) => (
                     <FlightOfferCard
@@ -166,38 +115,47 @@ export const Home = () => {
                     />
                   ))}
               </div>
-
-              <div className="flex w-full justify-center">
-                <ViewAllButton
-                  text="Shiko Të Gjitha Ofertat"
-                  path="/bileta-avioni"
-                />
-              </div>
-            </div>
+            </section>
           )}
 
         <ServicesSection />
 
-        <StatisticsSection />
+        {destinations.length > 0 && (
+          <section className="flex flex-col gap-10 md:gap-12">
+            <SectionHeader
+              eyebrow="Frymëzim"
+              title="Destinacionet më të pëlqyera"
+              text="Udhëtoni botën me konfidencë te plotë"
+              action={{
+                text: "Të gjitha destinacionet",
+                path: "/destinacionet",
+              }}
+            />
+            <Destinations destinations={destinations} />
+          </section>
+        )}
 
-        <div className="flex flex-col gap-10">
-          <SectionHeader
-            title="Destinacionet më të pëlqyera"
-            text="Udhëtoni botën me konfidencë te plotë"
-          />
-          <Destinations destinations={destinations} />
-        </div>
-
-        <div className="flex flex-col gap-10">
-          <SectionHeader title="Pyetjet më të shpeshta" />
-          <FAQ items={FAQ_INFO.slice(0, 6)} />
-          <div className="flex w-full justify-center">
+        <section className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <div className="flex flex-col items-start gap-6 lg:sticky lg:top-28 lg:self-start">
+            <SectionHeader
+              eyebrow="Pyetje"
+              title="Pyetjet më të shpeshta"
+              text="Përgjigje të shpejta për biletat, paketat, siguracionet dhe pagesat."
+            />
             <ViewAllButton
-              text="Shiko Të Gjitha Pyetjet"
+              text="Shiko të gjitha pyetjet"
               path="/pyetje-te-shpeshta"
             />
           </div>
-        </div>
+          <FAQ items={FAQ_INFO.slice(0, 6)} />
+        </section>
+
+        <ContactBand
+          eyebrow="Planifikoni me ne"
+          title="Na tregoni ku doni të shkoni, ne kujdesemi për pjesën tjetër."
+          text="Fluturime, hotele, paketa të personalizuara ose një pronë e re: na shkruani dhe ju përgjigjemi sa më shpejt."
+          whatsappMessage="Përshëndetje! Dua të planifikoj një udhëtim dhe kam nevojë për ndihmë."
+        />
       </div>
     </>
   );

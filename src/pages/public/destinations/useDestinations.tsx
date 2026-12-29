@@ -6,6 +6,7 @@ const DESTINATION_LIMIT = 12;
 export const useDestinations = () => {
   const [data, setData] = useState<DestinationResponse | null>(null);
   const [page, setPage] = useState<number>(1);
+  const [isLoading, setIsLoading] = useState<boolean>(true);
 
   const handlePageChange = (_event: ChangeEvent<unknown>, page: number) => {
     setPage(page);
@@ -20,6 +21,8 @@ export const useDestinations = () => {
       if (res.data) setData(res.data);
     } catch (err) {
       console.error(err);
+    } finally {
+      setIsLoading(false);
     }
   };
 
@@ -30,5 +33,5 @@ export const useDestinations = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [page]);
 
-  return { data, handlePageChange, page };
+  return { data, handlePageChange, page, isLoading };
 };

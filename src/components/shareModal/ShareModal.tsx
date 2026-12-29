@@ -1,9 +1,8 @@
 import { Modal } from '../modal';
-import { Text } from '../text';
 import type { ShareModalPropes } from './types';
-import { Button } from '../button';
 import { socials } from '@/constants/socials';
 import { useShareModal } from './useShareModal';
+import { Check } from '@/icons';
 
 export const ShareModal = ({ isOpen, close, path }: ShareModalPropes) => {
   const { handleIsCopied, isCopied } = useShareModal();
@@ -13,88 +12,64 @@ export const ShareModal = ({ isOpen, close, path }: ShareModalPropes) => {
     <Modal
       isOpen={isOpen}
       onClose={close}
-      width='md:w-2/6 sm:w-2/5 w-3/4'
+      width='w-[92vw] max-w-lg'
+      bgColor='bg-ivory'
+      padding='px-6 py-7 md:px-8'
       closeIcon
     >
-      <div className='flex flex-col gap-3 w-full'>
-        <div className='flex w-full justify-center py-5 border-b border-slate-300'>
-          <Text
-            text={'Shpërndani njoftimin me një mik'}
-            size='text-lg md:text-xl'
-            font='font-medium'
-          />
+      <div className='flex w-full flex-col gap-6 font-body text-ink'>
+        <div className='flex flex-col gap-2 pr-6'>
+          <span className='eyebrow'>Shpërndaje</span>
+          <h2 className='font-display text-2xl font-medium'>
+            Shpërndani njoftimin me një mik
+          </h2>
         </div>
-        <div className='flex flex-col gap-4 pb-5 border-b border-slate-300'>
-          <Text
-            text={'Shpërndaje'}
-            size='text-sm'
-            font='font-semibold font-serif'
-          />
-          <div className='flex w-full overflow-x-auto gap-5 md:custom-scrollbar pb-3'>
-            {socials.map((social) => (
-              <div
-                className='flex flex-col items-center gap-1'
-                key={social.label}
+
+        <div className='flex w-full gap-4 overflow-x-auto pb-2 hide-scrollbar'>
+          {socials.map((social) => (
+            <div className='flex flex-col items-center gap-2' key={social.label}>
+              <button
+                type='button'
+                aria-label={social.label}
+                className={`flex h-14 w-14 min-w-14 items-center justify-center rounded-full transition-transform duration-200 hover:-translate-y-0.5 ${social.style}`}
+                onClick={() =>
+                  window.open(
+                    social.path(shareText, path),
+                    '_blank',
+                    'noopener,noreferrer',
+                  )
+                }
               >
-                <button
-                  type='button'
-                  className={`flex w-14 min-w-14 h-14 rounded-full ${social.style} items-center justify-center cursor-pointer`}
-                  onClick={() =>
-                    window.open(
-                      social.path(shareText, path),
-                      '_blank',
-                      'noopener,noreferrer',
-                    )
-                  }
-                >
-                  <social.icon />
-                </button>
-                <Text
-                  text={social.label}
-                  size='text-sm'
-                  font='font-medium'
-                  className='capitalize text-slate-700'
-                />
-              </div>
-            ))}
-          </div>
-        </div>
-        <div>
-          <div className='flex w-full items-center justify-between gap-4 border px-2 py-3 mb-2 rounded-lg'>
-            <Text
-              text={path}
-              className='truncate'
-              size='text-sm'
-              font='font-semibold font-serif'
-            />
-            {isCopied ? (
-              <span
-                className='flex items-center gap-2 text-sm px-4 py-2 
-                bg-green-100 text-green-700 
-                rounded-full font-semibold 
-                shadow-sm border border-green-200 
-                animate-fade-in'
-              >
-                Kopjuar!
+                <social.icon />
+              </button>
+              <span className='text-xs font-semibold text-ink-600'>
+                {social.label}
               </span>
+            </div>
+          ))}
+        </div>
+
+        <div className='flex w-full items-center gap-2 rounded-full bg-white p-1.5 pl-5 ring-1 ring-ink/10'>
+          <span className='min-w-0 flex-1 truncate text-sm text-ink-600'>
+            {path}
+          </span>
+          <button
+            type='button'
+            className={`btn btn-sm ${isCopied ? 'bg-emerald-600 text-white' : 'btn-dark'}`}
+            onClick={() => {
+              navigator.clipboard.writeText(path);
+              handleIsCopied();
+            }}
+          >
+            {isCopied ? (
+              <>
+                <Check size={15} />
+                Kopjuar!
+              </>
             ) : (
-              <div className='flex-1'>
-                <Button
-                  name='Kopjo Link'
-                  padding='7px 15px'
-                  border='transparent'
-                  color='white'
-                  bgColor='#2563eb'
-                  bgHover='#1d4ed8'
-                  borderHover='#1e40af'
-                  onClick={() => {
-                    navigator.clipboard.writeText(path);
-                    handleIsCopied();
-                  }}
-                />
-              </div>
+              'Kopjo Link'
             )}
-          </div>
+          </button>
         </div>
       </div>
     </Modal>

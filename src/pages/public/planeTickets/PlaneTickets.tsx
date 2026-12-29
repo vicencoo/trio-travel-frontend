@@ -1,15 +1,29 @@
 import { usePlaneTickets } from "./usePlaneTickets";
-import { Text } from "@/components/text";
-import { Input } from "@/components/input";
-import { Button } from "@/components/button";
 import { PlaneTicketSkeleton } from "@/components/skeletons";
 import { FlightOfferCard } from "@/components/flightOfferCard";
-import { NoDataFound } from "@/components/noDataFound";
 import { ViewAllButton } from "@/components/viewAllButton";
-import { Plane, Search } from "@/icons";
-import { Image } from "@/components/image";
+import { MessageCircleMore, Plane, Search, Ticket } from "@/icons";
 import { SEO } from "@/components/seo";
 import { PAGE_SEO } from "@/seo/pages";
+import { ContactBand, PageHero, SearchBar } from "@/components/site";
+
+const STEPS = [
+  {
+    icon: Search,
+    title: "Zgjidhni ofertën",
+    text: "Kërkoni sipas destinacionit ose aeroportit dhe gjeni fluturimin që ju përshtatet.",
+  },
+  {
+    icon: MessageCircleMore,
+    title: "Na kontaktoni",
+    text: "Na shkruani në WhatsApp me datat tuaja dhe ne kontrollojmë disponueshmërinë.",
+  },
+  {
+    icon: Ticket,
+    title: "Merrni biletën",
+    text: "Ju konfirmojmë çmimin dhe detajet e fluturimit para se të rezervoni.",
+  },
+];
 
 export const PlaneTickets = () => {
   const {
@@ -21,113 +35,115 @@ export const PlaneTickets = () => {
     isLoading,
   } = usePlaneTickets();
 
-  const message = encodeURIComponent(
-    `Përshëndetje!
-Do të doja disa sugjerime për udhëtimin tim. Mund të më ndihmoni, ju lutem?`,
-  );
-
   return (
     <>
       <SEO {...PAGE_SEO.planeTickets} />
 
-      <div className="flex flex-col gap-10 pb-10">
-        <div className="public-reveal flex flex-col w-full md:h-[300px] h-[250px] relative md:mb-4 mb-20">
-          <Image
-            img="/images/plane-ticket-cover.webp"
-            alt="Plane Tickets Hero Image"
-            className="absolute inset-0 w-full h-full object-cover"
+      <div className="flex flex-col gap-20 md:gap-28">
+        <PageHero
+          eyebrow="Bileta avioni"
+          title="Eksploroni Botën"
+          intro="Zbuloni oferta të mrekullueshme fluturimesh drejt destinacioneve në mbarë botën. Rezervoni aventurën tuaj të radhës sot!"
+          image="/images/plane-ticket-cover.webp"
+          imageAlt="Plane Tickets Hero Image"
+          breadcrumbs={[
+            { label: "Kryefaqja", to: "/" },
+            { label: "Bileta avioni" },
+          ]}
+        >
+          <SearchBar
+            placeholder="Kërkoni destinacion ose aeroport (p.sh. Paris, BUD, Romë, AMS)"
+            buttonText="Kërko biletë"
+            onChange={handleSearchChange}
+            onSearch={handleSearchClick}
           />
+        </PageHero>
 
-          <div className="absolute inset-0 bg-black/50" />
+        <section className="container flex flex-col gap-10">
+          <div className="flex flex-col gap-2 border-b border-ink/[0.08] pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="display-md text-ink">Ofertat e fluturimeve</h2>
+            {!isLoading && planeTickets?.totalTickets ? (
+              <span className="text-sm font-medium text-ink-500">
+                <span className="font-display text-xl text-ink">
+                  {planeTickets.totalTickets}
+                </span>{" "}
+                oferta
+              </span>
+            ) : null}
+          </div>
 
-          <div className="relative z-10 flex flex-col gap-5 items-center justify-center text-center text-white container h-full">
-            <Plane className="w-14 h-14" />
-            <h1 className="text-5xl font-medium">Eksploroni Botën</h1>
-            <Text
-              text="Zbuloni oferta të mrekullueshme fluturimesh drejt destinacioneve në mbarë botën. Rezervoni aventurën tuaj të radhës sot!"
-              size="md:text-xl text-sm"
-              font="font-medium"
-              className="flex"
-            />
-          </div>
-          {/* Search box */}
-          <div className="container absolute md:-bottom-8 -bottom-24 left-1/2 -translate-x-1/2">
-            <div className="bg-white rounded-xl shadow-md p-3 flex flex-col md:flex-row gap-3">
-              <Input
-                placeholder="Kërkoni destinacion ose aeroport (p.sh. Paris, BUD, Romë, AMS)"
-                className="flex-1"
-                onChange={handleSearchChange}
-                icon={<Search size={16} className="text-gray-500" />}
-              />
-              <Button
-                name="kërko biletë"
-                onClick={handleSearchClick}
-                endIcon={<Search size={14} />}
-                bgColor="#4f46e5"
-                bgHover="#9333ea"
-                color="white"
-                border="transparent"
-                borderHover="transparent"
-                padding="9px 35px"
-              />
-            </div>
-          </div>
-        </div>
-
-        {isLoading ? (
-          <div className="container grid grid-cols-1 md:grid-cols-2 gap-4">
-            {Array.from({ length: 4 }).map((_, index) => (
-              <PlaneTicketSkeleton key={index} />
-            ))}
-          </div>
-        ) : planeTickets && planeTickets.tickets.length > 0 ? (
-          <div className="flex flex-col gap-10">
-            <div className="container grid grid-cols-1 md:grid-cols-2 gap-4">
-              {planeTickets.tickets.map((ticket, idx) => (
-                <FlightOfferCard ticket={ticket} index={idx} key={ticket.id} />
+          {isLoading ? (
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
+              {Array.from({ length: 4 }).map((_, index) => (
+                <PlaneTicketSkeleton key={index} />
               ))}
             </div>
-
-            {planeTickets.totalTickets && (
-              <div className="flex w-full justify-center">
-                <ViewAllButton
-                  text="Shiko më shumë bileta"
-                  onClick={handleLoadMore}
-                  disabled={ticketsToAppear >= planeTickets.totalTickets}
-                />
+          ) : Array.isArray(planeTickets?.tickets) && planeTickets.tickets.length > 0 ? (
+            <div className="flex flex-col items-center gap-12">
+              <div className="grid w-full grid-cols-1 gap-5 lg:grid-cols-2">
+                {planeTickets.tickets.map((ticket, idx) => (
+                  <FlightOfferCard ticket={ticket} index={idx} key={ticket.id} />
+                ))}
               </div>
-            )}
-          </div>
-        ) : (
-          <div>
-            <NoDataFound text="Nuk u gjet asnjë biletë" />
-          </div>
-        )}
 
-        <div className="public-reveal container">
-          <div className="flex flex-col bg-white rounded-lg border border-blue-400/50 shadow-lg shadow-blue-100 p-5 md:p-10 gap-3 md:gap-6 text-center">
-            <Text
-              text={"Keni nevojë për ndihmë në planifikimin e udhëtimit tuaj?"}
-              size="md:text-3xl text-xl"
-              font="font-medium"
-            />
-            <Text
-              text={
-                "Jemi këtu për t’ju ndihmuar të gjeni fluturimin ideal dhe të krijoni kujtime të paharrueshme. Na kontaktoni për asistencë të personalizuar."
-              }
-              size="md:text-lg"
-              font="font-medium"
-              className="text-gray-500 tracking-wide"
-            />
-            <span className="flex w-full justify-center">
-              <Button
-                name="Kontaktoni Ekspertët e Udhëtimit"
-                onClick={() => {
-                  window.open(`https://wa.me/355696900916?text=${message}`);
-                }}
-              />
-            </span>
+              {!!planeTickets.totalTickets &&
+                ticketsToAppear < planeTickets.totalTickets && (
+                  <ViewAllButton
+                    text="Shiko më shumë bileta"
+                    onClick={handleLoadMore}
+                  />
+                )}
+            </div>
+          ) : (
+            <div className="flex flex-col items-center gap-4 rounded-4xl border border-dashed border-ink/15 bg-white px-6 py-16 text-center">
+              <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-50 text-brand">
+                <Plane size={24} />
+              </span>
+              <p className="font-display text-2xl text-ink">
+                Nuk u gjet asnjë biletë
+              </p>
+              <p className="max-w-md text-sm text-ink-500">
+                Provoni një destinacion tjetër ose na shkruani dhe ne e gjejmë
+                fluturimin për ju.
+              </p>
+            </div>
+          )}
+        </section>
+
+        <section className="container">
+          <div className="grid gap-px overflow-hidden rounded-4xl bg-ink-100 ring-1 ring-ink/[0.06] md:grid-cols-3">
+            {STEPS.map(({ icon: Icon, title, text }, index) => (
+              <div
+                key={title}
+                className="public-reveal flex flex-col gap-5 bg-white p-7 md:p-9"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand">
+                    <Icon size={20} />
+                  </span>
+                  <span className="font-display text-4xl text-ink-200">
+                    0{index + 1}
+                  </span>
+                </div>
+                <h3 className="font-display text-2xl font-medium text-ink">
+                  {title}
+                </h3>
+                <p className="text-[15px] leading-7 text-ink-500">{text}</p>
+              </div>
+            ))}
           </div>
+        </section>
+
+        <div className="container">
+          <ContactBand
+            eyebrow="Asistencë udhëtimi"
+            title="Keni nevojë për ndihmë në planifikimin e udhëtimit tuaj?"
+            text="Jemi këtu për t’ju ndihmuar të gjeni fluturimin ideal dhe të krijoni kujtime të paharrueshme. Na kontaktoni për asistencë të personalizuar."
+            buttonText="Kontaktoni Ekspertët e Udhëtimit"
+            whatsappMessage={`Përshëndetje!
+Do të doja disa sugjerime për udhëtimin tim. Mund të më ndihmoni, ju lutem?`}
+            image="/images/plane-ticket-cover.webp"
+          />
         </div>
       </div>
     </>

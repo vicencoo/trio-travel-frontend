@@ -1,7 +1,6 @@
-import { Link } from "react-router-dom";
 import { SEO } from "@/components/seo";
 import { ViewAllButton } from "@/components/viewAllButton";
-import { BadgeCheck } from "@/icons";
+import { Check, FileText } from "@/icons";
 import { SERVICE_SEO } from "@/seo/pages";
 import { SERVICE_PAGES, getServicePage } from "@/constants/services";
 import { FAQ } from "../home/FAQ";
@@ -36,7 +35,7 @@ export const ServicePage = ({ service }: ServicePageProps) => {
     <>
       <SEO {...SERVICE_SEO[service.key]} />
 
-      <div className="flex w-full flex-col gap-14 pb-10 md:gap-20 md:pb-20">
+      <div className="flex w-full flex-col gap-20 md:gap-28">
         <ServiceHero
           heading={service.heading}
           intro={service.intro}
@@ -44,60 +43,45 @@ export const ServicePage = ({ service }: ServicePageProps) => {
           imageAlt={service.imageAlt}
           whatsappMessage={service.whatsappMessage}
           eyebrow={parent?.name ?? "Shërbime në Vlorë"}
+          breadcrumbs={[
+            { label: "Kryefaqja", to: "/" },
+            { label: "Shërbime", to: "/sherbime" },
+            ...(parent ? [{ label: parent.name, to: parent.path }] : []),
+            { label: service.name },
+          ]}
         />
 
-        <div className="container flex flex-col gap-14 md:gap-20">
-          <nav
-            aria-label="Breadcrumb"
-            className="-mt-6 flex flex-wrap items-center gap-1.5 text-sm text-gray-500 md:-mt-10"
-          >
-            <Link to="/" className="hover:text-gray-900">
-              Kryefaqja
-            </Link>
-            <span>/</span>
-            <Link to="/sherbime" className="hover:text-gray-900">
-              Shërbime
-            </Link>
-            {parent && (
-              <>
-                <span>/</span>
-                <Link to={parent.path} className="hover:text-gray-900">
-                  {parent.name}
-                </Link>
-              </>
-            )}
-            <span>/</span>
-            <span aria-current="page" className="font-medium text-gray-900">
-              {service.name}
-            </span>
-          </nav>
-
+        <div className="container flex flex-col gap-20 md:gap-28">
           <section className="flex flex-col gap-10">
             <SectionHeader
+              eyebrow={service.name}
               title="Çfarë ofrojmë"
               text={`${service.name} te Trio Travel & Immo në Vlorë`}
             />
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {service.highlights.map((highlight) => (
-                <div
+            <ol className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
+              {service.highlights.map((highlight, index) => (
+                <li
                   key={highlight.title}
-                  className="site-card flex flex-col gap-3 rounded-2xl border border-gray-200 bg-white p-5"
+                  className="site-card flex flex-col gap-3 border-t-2 border-ink pt-6"
                 >
-                  <BadgeCheck className="text-red-600" />
-                  <h3 className="font-semibold text-gray-900">
+                  <span className="font-display text-sm text-brand">
+                    0{index + 1}
+                  </span>
+                  <h3 className="font-display text-xl font-medium text-ink">
                     {highlight.title}
                   </h3>
-                  <p className="text-sm leading-6 text-gray-500">
+                  <p className="text-[15px] leading-7 text-ink-500">
                     {highlight.text}
                   </p>
-                </div>
+                </li>
               ))}
-            </div>
+            </ol>
           </section>
 
           {service.children && children.length > 0 && (
             <section className="flex flex-col gap-10">
               <SectionHeader
+                eyebrow="Llojet"
                 title={service.children.heading}
                 text={service.children.text}
               />
@@ -115,46 +99,60 @@ export const ServicePage = ({ service }: ServicePageProps) => {
             </section>
           )}
 
-          <section className="grid grid-cols-1 gap-6 md:grid-cols-2">
-            <div className="site-card flex flex-col gap-5 rounded-3xl bg-gray-50 p-6 md:p-8">
-              <h2 className="text-2xl font-semibold text-gray-900">
-                Çfarë dokumentesh duhen
-              </h2>
-              <ul className="flex flex-col gap-3">
+          <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div className="site-card flex flex-col gap-7 rounded-4xl bg-white p-7 ring-1 ring-ink/[0.07] md:p-10">
+              <div className="flex items-center gap-3">
+                <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand">
+                  <FileText size={20} />
+                </span>
+                <h2 className="font-display text-2xl font-medium text-ink md:text-3xl">
+                  Çfarë dokumentesh duhen
+                </h2>
+              </div>
+              <ul className="flex flex-col divide-y divide-ink/[0.07]">
                 {service.documents.map((document) => (
                   <li
                     key={document}
-                    className="flex items-start gap-3 text-gray-700"
+                    className="flex items-start gap-3 py-3.5 text-[15px] leading-7 text-ink-700"
                   >
-                    <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-red-600" />
+                    <Check
+                      size={18}
+                      className="mt-1 shrink-0 text-brand"
+                      strokeWidth={2.5}
+                    />
                     {document}
                   </li>
                 ))}
               </ul>
             </div>
 
-            <div className="site-card flex flex-col gap-5 rounded-3xl bg-gray-50 p-6 md:p-8">
-              <h2 className="text-2xl font-semibold text-gray-900">
+            <div className="site-card flex flex-col gap-7 rounded-4xl bg-ink p-7 text-white md:p-10">
+              <h2 className="font-display text-2xl font-medium md:text-3xl">
                 Si funksionon
               </h2>
-              <ol className="flex flex-col gap-4">
+              <ol className="relative flex flex-col gap-7 before:absolute before:bottom-4 before:left-[19px] before:top-4 before:w-px before:bg-white/15">
                 {service.steps.map((step, index) => (
-                  <li key={step} className="flex items-start gap-3 text-gray-700">
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-gray-950 text-sm font-semibold text-white">
+                  <li key={step} className="relative flex items-start gap-5">
+                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand font-display text-base text-white ring-4 ring-ink">
                       {index + 1}
                     </span>
-                    <span className="pt-0.5">{step}</span>
+                    <span className="pt-2 text-[15px] leading-7 text-white/80">
+                      {step}
+                    </span>
                   </li>
                 ))}
               </ol>
             </div>
           </section>
 
-          <section className="flex flex-col gap-10">
-            <SectionHeader
-              title="Pyetje të shpeshta"
-              text={`Përgjigje për pyetjet më të zakonshme rreth shërbimit ${service.name}`}
-            />
+          <section className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+            <div className="lg:sticky lg:top-28 lg:self-start">
+              <SectionHeader
+                eyebrow="Pyetje"
+                title="Pyetje të shpeshta"
+                text={`Përgjigje për pyetjet më të zakonshme rreth shërbimit ${service.name}`}
+              />
+            </div>
             <FAQ items={service.faqs} />
           </section>
 
@@ -162,10 +160,12 @@ export const ServicePage = ({ service }: ServicePageProps) => {
             title={`Keni nevojë për ${service.name}?`}
             text="Ejani në zyrë ose na shkruani dhe ju përgjigjemi sa më shpejt."
             whatsappMessage={service.whatsappMessage}
+            image={service.image}
           />
 
           <section className="flex flex-col gap-10">
             <SectionHeader
+              eyebrow="Më shumë"
               title="Shërbime të tjera"
               text="Gjithçka që ju duhet, në një vend në Vlorë"
             />

@@ -1,11 +1,6 @@
 import { Link } from "react-router-dom";
 import { Image } from "@/components/image";
-import {
-  BathtubOutlinedIcon,
-  HotelOutlinedIcon,
-  Layers,
-  SquareFootOutlinedIcon,
-} from "@/icons";
+import { ArrowUpRight, Bath, BedDouble, Layers, Ruler } from "@/icons";
 import {
   formatArea,
   zoiFloorLabel,
@@ -25,79 +20,77 @@ export const ZoiUnitCard = ({ unit, index = 0 }: ZoiUnitCardProps) => {
   return (
     <Link
       to={zoiUnitPath(unit)}
-      className="public-reveal group relative flex w-full flex-col overflow-hidden rounded-3xl border border-gray-100 bg-white shadow-sm transition-all duration-300 will-change-transform hover:-translate-y-1 hover:shadow-xl"
+      className="public-reveal group flex w-full flex-col gap-4"
     >
-      <div className="relative aspect-[4/3] w-full overflow-hidden bg-gray-100">
+      <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.5rem] bg-sand">
         <Image
           src={unit.gallery[1] ?? unit.gallery[0]}
           alt={`Apartament ${unit.type}, Shkalla ${unit.stair}, Nr. ${unit.number} – Zoi Villa Residence`}
           loading={index < 3 ? "eager" : "lazy"}
-          className={`h-full w-full object-cover transition-transform duration-500 will-change-transform group-hover:scale-110 ${
+          className={`img-zoom h-full w-full object-cover ${
             isSold ? "grayscale-[60%]" : ""
           }`}
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" />
 
-        <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-gray-900 shadow-sm backdrop-blur-sm">
+        <span className="chip absolute left-4 top-4 bg-white/95 text-ink">
           Shkalla {unit.stair}
         </span>
         <span
-          className={`absolute right-4 top-4 rounded-full px-3 py-1 text-xs font-semibold shadow-sm backdrop-blur-sm ${
-            isSold
-              ? "bg-red-100/95 text-red-700"
-              : "bg-emerald-100/95 text-emerald-700"
+          className={`chip absolute right-4 top-4 ${
+            isSold ? "bg-brand text-white" : "bg-emerald-600 text-white"
           }`}
         >
           {zoiStatusLabel(unit.status)}
         </span>
-        <span className="absolute bottom-4 left-4 rounded-lg bg-navy/85 px-3 py-1.5 text-sm font-semibold text-gold">
+        <span className="absolute bottom-4 left-4 font-display text-3xl font-medium text-white">
           {unit.type}
+        </span>
+        <span className="absolute bottom-4 right-4 flex h-10 w-10 items-center justify-center rounded-full bg-white text-ink transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+          <ArrowUpRight size={18} />
         </span>
       </div>
 
-      <div className="flex flex-1 flex-col gap-4 px-5 py-5">
-        <div className="flex flex-col gap-1">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gray-400">
-            Apartamenti nr. {unit.number}
-          </p>
-          <h3 className="text-lg font-bold text-gray-900 md:text-xl">
-            Apartament {unit.type} · {formatArea(unit.area)}
-          </h3>
-          <p className="line-clamp-2 text-sm text-gray-500">
-            {unit.shortDescription}
-          </p>
-        </div>
+      <div className="flex flex-1 flex-col gap-3 px-1">
+        <span className="text-[11px] font-bold uppercase tracking-[0.2em] text-ink-500">
+          Apartamenti nr. {unit.number}
+        </span>
+        <h3 className="font-display text-xl font-medium text-ink transition-colors duration-200 group-hover:text-brand md:text-[1.35rem]">
+          Apartament {unit.type} · {formatArea(unit.area)}
+        </h3>
+        <p className="line-clamp-2 text-sm leading-6 text-ink-500">
+          {unit.shortDescription}
+        </p>
 
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-gray-100 pt-4 text-sm font-medium text-gray-500">
-          <span className="flex items-center gap-1.5">
-            <HotelOutlinedIcon fontSize="inherit" className="text-gray-400" />
+        <ul className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[13px] font-medium text-ink-600">
+          <li className="flex items-center gap-1.5">
+            <BedDouble size={15} className="text-ink-400" />
             {unit.bedrooms} dhoma
-          </span>
-          <span className="flex items-center gap-1.5">
-            <BathtubOutlinedIcon fontSize="inherit" className="text-gray-400" />
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Bath size={15} className="text-ink-400" />
             {unit.bathrooms} {unit.bathrooms === 1 ? "tualet" : "tualete"}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <Layers size={14} className="text-gray-400" />
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Layers size={14} className="text-ink-400" />
             {zoiFloorLabel(unit.floor)}
-          </span>
-          <span className="flex items-center gap-1.5">
-            <SquareFootOutlinedIcon
-              fontSize="inherit"
-              className="text-gray-400"
-            />
+          </li>
+          <li className="flex items-center gap-1.5">
+            <Ruler size={15} className="text-ink-400" />
             {formatArea(unit.netArea)} neto
-          </span>
-        </div>
+          </li>
+        </ul>
 
-        <div className="mt-auto flex items-center justify-between border-t border-gray-100 pt-4">
+        <div className="mt-auto flex items-end justify-between border-t border-ink/[0.08] pt-4">
           <div className="flex flex-col">
-            <span className="text-sm font-medium text-gray-500">Çmimi</span>
-            <span className="font-serif text-lg font-semibold text-blue-700">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] text-ink-400">
+              Çmimi
+            </span>
+            <span className="font-display text-xl font-medium text-ink">
               {isSold ? "I shitur" : "Me kërkesë"}
             </span>
           </div>
-          <span className="inline-flex items-center justify-center text-nowrap rounded-md border border-[#1d4ed8] bg-white px-5 py-2 text-sm font-medium text-[#1d4ed8] transition-colors duration-200 group-hover:bg-[#1d4ed8] group-hover:text-white">
+          <span className="text-sm font-semibold text-ink underline decoration-brand/40 decoration-2 underline-offset-[6px] transition-colors duration-200 group-hover:text-brand group-hover:decoration-brand">
             Shiko detajet
           </span>
         </div>

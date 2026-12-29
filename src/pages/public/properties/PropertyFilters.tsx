@@ -1,91 +1,51 @@
 import type { PropertyFiltersTypes } from './types';
-import { Input } from '@/components/input';
-import { Button } from '@/components/button';
-import { Text } from '@/components/text';
-import { Search, Tune } from '@/icons';
+import type { ListingType } from '@/constants/propertyListing';
 
+const OPTIONS: { value: ListingType; label: string }[] = [
+  { value: 'all', label: 'Të gjitha' },
+  { value: 'rent', label: 'Me qira' },
+  { value: 'sale', label: 'Në shitje' },
+];
+
+// Listing type tabs + result count above the property grid
 export const PropertyFilters = ({
-  handleSearchChange,
-  handleSearchClick,
   hadleListingFilterChange,
   listingType,
   count,
-}: PropertyFiltersTypes) => {
+}: Omit<PropertyFiltersTypes, 'handleSearchChange' | 'handleSearchClick'>) => {
   return (
-    <div className='flex flex-col w-full bg-white p-5 shadow-md rounded-lg items-center gap-7'>
-      <div className='flex w-full gap-3 flex-col md:flex-row'>
-        <Input
-          icon={<Search size={16} className='text-gray-500' />}
-          placeholder='Kërko sipas qytetit, lagjes, rrugës ose emrit të pronës'
-          className='flex-1 w-full '
-          onChange={handleSearchChange}
-        />
-        <Button
-          name='kërko pronë'
-          endIcon={<Search size={16} />}
-          bgColor='#2563eb'
-          bgHover='#1d4ed8'
-          border='transparent'
-          borderHover='transparent'
-          color='white'
-          onClick={handleSearchClick}
-          padding='9px 35px'
-        />
+    <div className='flex flex-col gap-4 border-b border-ink/[0.08] pb-6 sm:flex-row sm:items-center sm:justify-between'>
+      <div
+        role='tablist'
+        aria-label='Lloji i njoftimit'
+        className='inline-flex w-full rounded-full bg-white p-1 ring-1 ring-ink/10 sm:w-auto'
+      >
+        {OPTIONS.map((option) => {
+          const active = listingType === option.value;
+          return (
+            <button
+              key={option.value}
+              type='button'
+              role='tab'
+              aria-selected={active}
+              onClick={() => hadleListingFilterChange(option.value)}
+              className={`h-10 flex-1 rounded-full px-5 text-sm font-semibold transition-colors duration-300 sm:flex-none ${
+                active
+                  ? 'bg-ink text-white shadow-sm'
+                  : 'text-ink-600 hover:text-ink'
+              }`}
+            >
+              {option.label}
+            </button>
+          );
+        })}
       </div>
-
-      <div className='flex w-full flex-col gap-5'>
-        <div className='flex w-full items-center gap-2'>
-          <div className='flex-1 w-full h-[1px] bg-gray-400' />
-          <div className='flex items-center gap-2 select-none'>
-            <Tune fontSize='small' className='text-gray-600' />
-            <Text
-              text={'Opsione Filtrimi'}
-              size='text-sm'
-              font='font-medium font-serif'
-              className='text-gray-600'
-            />
-          </div>
-          <div className='flex-1 w-full h-[1px] bg-gray-400' />
-        </div>
-        <div className='grid grid-cols-3 gap-2 w-full'>
-          <Button
-            name='të gjitha'
-            onClick={() => hadleListingFilterChange('all')}
-            bgColor={listingType === 'all' ? '#2563eb' : 'white'}
-            color={listingType === 'all' ? 'white' : 'black'}
-            border={listingType === 'all' ? 'transparent' : 'black'}
-            borderHover='transparent'
-            bgHover='#1d4ed8'
-          />
-          <Button
-            name='me qira'
-            onClick={() => hadleListingFilterChange('rent')}
-            bgColor={listingType === 'rent' ? '#2563eb' : 'white'}
-            color={listingType === 'rent' ? 'white' : 'black'}
-            border={listingType === 'rent' ? 'transparent' : 'black'}
-            borderHover='transparent'
-            bgHover='#1d4ed8'
-          />
-          <Button
-            name='në shitje'
-            onClick={() => hadleListingFilterChange('sale')}
-            bgColor={listingType === 'sale' ? '#2563eb' : 'white'}
-            color={listingType === 'sale' ? 'white' : 'black'}
-            border={listingType === 'sale' ? 'transparent' : 'black'}
-            borderHover='transparent'
-            bgHover='#1d4ed8'
-          />
-        </div>
-      </div>
-      <div className='flex items-baseline gap-1 w-full justify-start'>
-        <Text text={count} size='text-lg' font='font-medium font-serif' />
-        <Text
-          text='prona të gjetura'
-          size='text-xs'
-          font='font-medium'
-          className='text-gray-500 capitalize'
-        />
-      </div>
+      {typeof count === 'number' && (
+        <span className='text-sm font-medium text-ink-500'>
+          <span className='font-display text-xl text-ink'>{count}</span>{' '}
+          prona të gjetura
+        </span>
+      )}
     </div>
   );
 };

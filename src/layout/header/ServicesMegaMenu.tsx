@@ -28,7 +28,7 @@ export const ServicesMegaMenu = ({
       onMouseLeave={onMouseLeave}
       onFocus={onMouseEnter}
       onBlur={onMouseLeave}
-      className={`hidden md:block absolute inset-x-0 top-full origin-top border-b border-gray-200/80 bg-white shadow-[0_24px_60px_rgba(15,23,42,0.15)] transition-all duration-300 ease-out ${
+      className={`hidden md:block absolute inset-x-0 top-full origin-top border-b border-ink/[0.07] bg-ivory shadow-[0_30px_60px_-20px_rgba(23,19,15,0.3)] transition-all duration-300 ease-out ${
         isOpen
           ? "opacity-100 translate-y-0 pointer-events-auto"
           : "opacity-0 -translate-y-3 pointer-events-none"
@@ -37,15 +37,15 @@ export const ServicesMegaMenu = ({
     >
       <div className="container grid gap-5 py-6 lg:grid-cols-[280px_1fr]">
         {/* Intro panel */}
-        <div className="relative hidden lg:flex flex-col justify-between gap-6 overflow-hidden rounded-3xl bg-gradient-to-br from-gray-950 via-gray-900 to-red-950 p-6 text-white">
-          <div className="absolute -top-12 -right-12 h-40 w-40 rounded-full bg-red-600/40 blur-3xl" />
-          <div className="absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-sky-500/20 blur-3xl" />
+        <div className="relative hidden lg:flex flex-col justify-between gap-6 overflow-hidden rounded-[1.5rem] bg-ink p-6 text-white">
+          <div className="absolute -top-12 -right-12 h-40 w-40 rounded-full bg-brand/40 blur-3xl" />
+          <div className="absolute -bottom-16 -left-10 h-40 w-40 rounded-full bg-brand/10 blur-3xl" />
 
           <div className="relative flex flex-col gap-3">
             <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white/10 ring-1 ring-white/20">
               <Layers size={20} />
             </span>
-            <h3 className="text-xl font-semibold">Shërbime</h3>
+            <h3 className="font-display text-2xl font-medium">Shërbime</h3>
             <p className="text-sm leading-6 text-white/70">
               Siguracione Albsig, pagesa faturash e gjobash dhe MoneyGram, të
               gjitha në një vend në Vlorë.
@@ -56,7 +56,7 @@ export const ServicesMegaMenu = ({
             <Link
               to="/sherbime"
               onClick={onNavigate}
-              className="group inline-flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm font-semibold text-gray-950 transition-colors duration-200 hover:bg-red-50"
+              className="group inline-flex items-center justify-between rounded-xl bg-white px-4 py-3 text-sm font-semibold text-ink transition-colors duration-200 hover:bg-sand"
             >
               Të gjitha shërbimet
               <ArrowRight
@@ -87,7 +87,7 @@ export const ServicesMegaMenu = ({
                 isOpen ? "opacity-100 translate-y-0" : "opacity-0 translate-y-3"
               }`}
             >
-              <span className="px-3 text-xs font-semibold uppercase tracking-wide text-gray-400">
+              <span className="px-3 text-xs font-semibold uppercase tracking-wide text-ink-400">
                 {SERVICE_GROUPS[group].name}
               </span>
               {servicesIn(group).map((service) => {
@@ -97,16 +97,16 @@ export const ServicesMegaMenu = ({
                     key={service.key}
                     to={service.path}
                     onClick={onNavigate}
-                    className="group flex items-start gap-3 rounded-xl px-3 py-2 transition-colors duration-200 hover:bg-gray-50"
+                    className="group flex items-start gap-3 rounded-xl px-3 py-2 transition-colors duration-200 hover:bg-sand"
                   >
-                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-red-50 text-red-600 transition-colors duration-200 group-hover:bg-red-600 group-hover:text-white">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-50 text-brand transition-colors duration-200 group-hover:bg-brand group-hover:text-white">
                       <Icon size={17} />
                     </span>
                     <span className="flex flex-col">
-                      <span className="text-sm font-semibold text-gray-900">
+                      <span className="text-sm font-semibold text-ink">
                         {service.name}
                       </span>
-                      <span className="text-xs leading-5 text-gray-500">
+                      <span className="text-xs leading-5 text-ink-500">
                         {service.summary}
                       </span>
                     </span>
@@ -122,16 +122,16 @@ export const ServicesMegaMenu = ({
 };
 
 export const ServicesMobileLinks = () => (
-  <div className="ml-4 flex flex-col gap-1 border-l-2 border-red-100 pl-3">
+  <div className="flex flex-col gap-0.5 pb-3">
     {SERVICE_PAGES.map((service) => {
       const Icon = SERVICE_ICONS[service.icon];
       return (
         <Link
           key={service.key}
           to={service.path}
-          className="flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-medium text-gray-800 transition-colors duration-200 hover:bg-gray-50"
+          className="flex items-center gap-3 rounded-xl px-2 py-2 text-sm font-medium text-ink-800 transition-colors duration-200 hover:bg-sand"
         >
-          <Icon size={16} className="shrink-0 text-red-600" />
+          <Icon size={16} className="shrink-0 text-brand" />
           {service.name}
         </Link>
       );

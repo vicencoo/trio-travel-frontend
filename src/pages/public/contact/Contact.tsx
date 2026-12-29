@@ -1,66 +1,121 @@
-import { Text } from "@/components/text";
 import { ContactForm } from "./ContactForm";
 import { InfoCard } from "./InfoCard";
 import { useContact } from "./useContact";
 import { SEO } from "@/components/seo";
 import { PAGE_SEO } from "@/seo/pages";
+import { PageHero } from "@/components/site";
+import { Map } from "@/components/map";
+import { ArrowUpRight, Mail, MapPin, MessageCircleMore, Phone } from "@/icons";
+
+const METHODS = [
+  {
+    icon: Phone,
+    label: "Kontakt",
+    value: "+355 69 690 0916",
+    href: "tel:+355696900916",
+  },
+  {
+    icon: MessageCircleMore,
+    label: "WhatsApp",
+    value: "Na shkruani tani",
+    href: "https://wa.me/355696900916",
+    external: true,
+  },
+  {
+    icon: Mail,
+    label: "Email",
+    value: "triotravel.imobiliare@gmail.com",
+    href: "mailto:triotravel.imobiliare@gmail.com",
+  },
+  {
+    icon: MapPin,
+    label: "Vendëndodhja",
+    value: "Kryqëzimi Rinia, Vlorë, Albania",
+  },
+];
 
 export const Contact = () => {
   const { contact, handleChangeContact, handleSubmit, isLoading } =
     useContact();
+
   return (
     <>
       <SEO {...PAGE_SEO.contact} />
 
-      <div className="flex flex-col gap-10 pb-7 md:pb-20">
-        <div className="public-reveal relative w-full overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 py-12 md:py-20">
-          <div className="relative z-10 container mx-auto px-4 md:px-6 lg:px-8">
-            <div className="flex flex-col items-center text-center gap-6 md:gap-8 max-w-4xl mx-auto">
-              <h1 className="text-3xl md:text-5xl lg:text-6xl font-bold text-white leading-tight">
-                Na Kontaktoni
-              </h1>
-              <div className="flex flex-col gap-3 md:gap-4">
-                <Text
-                  text={`Jemi këtu për t'ju ndihmuar të gjeni shërbimin më cilësor për
-                atë çka ju nevojitet`}
-                  size="text-base md:text-xl"
-                  font="font-semibold"
-                  className="text-white/95 leading-relaxed"
-                />
-                <Text
-                  text={`Ekipi ynë profesional është gati t'ju shërbejë me pasion dhe
-                përkushtim`}
-                  size="md:text-base text-sm"
-                  font="font-medium"
-                  className=" text-white/80 leading-relaxed"
-                />
-              </div>
+      <PageHero
+        eyebrow="Kontakt"
+        title="Na Kontaktoni"
+        intro="Jemi këtu për t'ju ndihmuar të gjeni shërbimin më cilësor për atë çka ju nevojitet"
+        image="/images/advertise.webp"
+        breadcrumbs={[{ label: "Kryefaqja", to: "/" }, { label: "Kontakt" }]}
+      >
+        <p className="text-[15px] leading-7 text-white/70">
+          Ekipi ynë profesional është gati t'ju shërbejë me pasion dhe
+          përkushtim
+        </p>
+      </PageHero>
+
+      <div className="container flex flex-col gap-14 pt-14 md:gap-20 md:pt-20">
+        <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {METHODS.map(({ icon: Icon, label, value, href, external }) => {
+            const content = (
+              <>
+                <div className="flex items-start justify-between">
+                  <span className="flex h-12 w-12 items-center justify-center rounded-full bg-brand-50 text-brand transition-colors duration-300 group-hover:bg-brand group-hover:text-white">
+                    <Icon size={20} />
+                  </span>
+                  {href && (
+                    <ArrowUpRight
+                      size={18}
+                      className="text-ink-300 transition-colors duration-300 group-hover:text-brand"
+                    />
+                  )}
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="field-label capitalize">{label}</span>
+                  <span className="break-words font-display text-lg font-medium text-ink">
+                    {value}
+                  </span>
+                </div>
+              </>
+            );
+            const className =
+              "public-reveal group flex h-full flex-col justify-between gap-8 rounded-[1.75rem] bg-white p-6 ring-1 ring-ink/[0.07] transition-shadow duration-300 hover:shadow-lift";
+            return (
+              <li key={label}>
+                {href ? (
+                  <a
+                    href={href}
+                    className={className}
+                    {...(external && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    })}
+                  >
+                    {content}
+                  </a>
+                ) : (
+                  <div className={className}>{content}</div>
+                )}
+              </li>
+            );
+          })}
+        </ul>
+
+        <section className="grid gap-6 lg:grid-cols-[1fr_1.25fr]">
+          <div className="flex flex-col gap-6">
+            <InfoCard />
+            <div className="h-[300px] overflow-hidden rounded-4xl ring-1 ring-ink/[0.07] lg:h-auto lg:flex-1">
+              <Map />
             </div>
           </div>
-          {/* Bottom wave decoration */}
-          <div className="absolute bottom-0 left-0 right-0">
-            <svg
-              className="w-full h-12 md:h-16"
-              viewBox="0 0 1200 120"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
-                className="fill-purple-200"
-              ></path>
-            </svg>
-          </div>
-        </div>
-
-        <div className="public-reveal grid grid-cols-1 md:grid-cols-2 gap-5 container">
-          <InfoCard />
           <ContactForm
             contact={contact}
             handleChangeContact={handleChangeContact}
             handleSubmit={handleSubmit}
             isLoading={isLoading}
           />
-        </div>
+        </section>
       </div>
     </>
   );

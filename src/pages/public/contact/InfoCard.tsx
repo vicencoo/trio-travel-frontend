@@ -1,90 +1,29 @@
-import { Card } from '@/components/card';
-import { Text } from '@/components/text';
-import {
-  AccessTimeOutlined,
-  EmailOutlined,
-  LocalPhoneIcon,
-  LocationOnOutlined,
-} from '@/icons';
+import { Clock3 } from '@/icons';
 
-const INFO = [
-  {
-    id: 1,
-    icon: <LocalPhoneIcon fontSize='small' className='text-white' />,
-    label: 'kontakt',
-    value: '+355 69 690 0916',
-  },
-  {
-    id: 2,
-    icon: <EmailOutlined fontSize='small' className='text-white' />,
-    label: 'email',
-    value: 'triotravel.imobiliare@gmail.com',
-  },
-  {
-    id: 3,
-    icon: <LocationOnOutlined fontSize='small' className='text-white' />,
-    label: 'vendëndodhja',
-    value: 'Kryqëzimi Rinia, Vlorë, Albania',
-  },
-];
-
+// Opening hours block shown next to the map
 export const InfoCard = () => {
   return (
-    <Card padding='px-5 py-3'>
-      <div className='flex flex-col gap-2'>
-        <Text text={'Dërgoni një Mesazh'} size='text-lg' font='font-medium' />
-        <Text
-          text={
-            "Plotësoni formularin dhe ne do t'ju kontaktojmë sa më shpejt që të jetë e mundur. Cdo pyetje apo kërkesë juaja është e rëndësishme për ne."
-          }
-          size='text-sm'
-          className='text-gray-500'
-        />
-      </div>
-
-      <div className='flex flex-col gap-3'>
-        {INFO.map((item) => (
-          <div
-            className='flex items-center gap-3 bg-blue-50 w-full px-5 py-3 rounded-md'
-            key={item.id}
-          >
-            <span className='flex w-12 h-12 items-center justify-center bg-blue-600 rounded-md'>
-              {item.icon}
-            </span>
-            <div className='flex flex-col gap-1'>
-              <Text
-                text={item.label}
-                size='text-sm'
-                font='font-medium'
-                className='capitalize text-gray-600'
-              />
-              <Text
-                text={item.value}
-                size='text-sm'
-                font='font-bold font-serif'
-              />
-            </div>
-          </div>
-        ))}
-      </div>
-      <div className='flex flex-col gap-3 bg-blue-50 rounded-md px-5 py-3'>
-        <span className='flex items-center gap-1'>
-          <AccessTimeOutlined className='text-red-500' />
-          <Text text={'Orari i Punës'} size='text-lg' font='font-medium' />
+    <div className='flex flex-col gap-5 rounded-4xl bg-ink p-6 text-white sm:p-8'>
+      <span className='flex items-center gap-3'>
+        <span className='flex h-11 w-11 items-center justify-center rounded-full bg-brand'>
+          <Clock3 size={19} />
         </span>
-        <Text
-          text={'E Hënë - E Shtunë : 9:00 AM - 8:00 PM'}
-          size='text-sm'
-          font='font-medium font-serif'
-          className='text-gray-600'
-        />
-        <Text
-          text={'E Diel : Mbyllur'}
-          size='text-sm'
-          font='font-medium font-serif'
-          className='text-gray-600'
-        />
-      </div>
-    </Card>
+        <span className='font-display text-2xl font-medium'>Orari i Punës</span>
+      </span>
+      <dl className='flex flex-col divide-y divide-white/10 text-sm'>
+        <div className='flex items-center justify-between gap-4 py-3'>
+          <dt className='text-white/65'>E Hënë - E Shtunë</dt>
+          <dd className='font-semibold'>9:00 AM - 8:00 PM</dd>
+        </div>
+        <div className='flex items-center justify-between gap-4 py-3'>
+          <dt className='text-white/65'>E Diel</dt>
+          <dd className='font-semibold text-brand-light'>Mbyllur</dd>
+        </div>
+      </dl>
+      <p className='text-sm leading-6 text-white/60'>
+        Plotësoni formularin dhe ne do t'ju kontaktojmë sa më shpejt që të jetë
+        e mundur. Cdo pyetje apo kërkesë juaja është e rëndësishme për ne.
+      </p>
+    </div>
   );
 };

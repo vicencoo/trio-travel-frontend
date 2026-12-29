@@ -47,7 +47,9 @@ export const ViewImages = ({
     const thumb = strip?.children[currentImageIndex] as HTMLElement | undefined;
     if (!strip || !thumb || strip.scrollWidth <= strip.clientWidth) return;
     const left =
-      thumb.offsetLeft - strip.offsetLeft - (strip.clientWidth - thumb.offsetWidth) / 2;
+      thumb.offsetLeft -
+      strip.offsetLeft -
+      (strip.clientWidth - thumb.offsetWidth) / 2;
     strip.scrollTo({ left, behavior: "smooth" });
   }, [currentImageIndex]);
 
@@ -72,7 +74,12 @@ export const ViewImages = ({
       setSwipe(null);
     }
     const t = e.touches[0];
-    touchRef.current = { x: t.clientX, y: t.clientY, t: Date.now(), axis: null };
+    touchRef.current = {
+      x: t.clientX,
+      y: t.clientY,
+      t: Date.now(),
+      axis: null,
+    };
   };
 
   const onTouchMove = (e: TouchEvent<HTMLDivElement>) => {
@@ -106,7 +113,12 @@ export const ViewImages = ({
     if (commit && swipe.other !== null) {
       const from = currentImageIndex;
       setCurrentImageIndex(swipe.other);
-      setSwipe({ dx: 0, other: from, otherOffset: -swipe.otherOffset, animating: true });
+      setSwipe({
+        dx: 0,
+        other: from,
+        otherOffset: -swipe.otherOffset,
+        animating: true,
+      });
     } else {
       setSwipe({ ...swipe, dx: 0, animating: true });
     }
@@ -143,7 +155,7 @@ export const ViewImages = ({
   };
 
   return (
-    <div className="flex flex-col w-full justify-center items-center gap-2">
+    <div className="flex flex-col w-full gap-3">
       {/* Main Image */}
       <div
         ref={containerRef}
@@ -152,7 +164,7 @@ export const ViewImages = ({
         onTouchEnd={onTouchEnd}
         onTouchCancel={onTouchEnd}
         style={{ touchAction: "pan-y" }}
-        className="relative md:w-5/6 w-full md:h-[75vh] h-[55vh] bg-slate-900 overflow-hidden group rounded-lg border border-gray-500"
+        className="relative w-full h-[52vh] min-h-[320px] md:h-[68vh] md:max-h-[720px] bg-ink overflow-hidden group rounded-[1.75rem] md:rounded-4xl"
       >
         {images.map((src, index) => (
           <div
@@ -169,60 +181,66 @@ export const ViewImages = ({
               alt={altFor(index)}
               loading={index === 0 ? "eager" : "lazy"}
               priority={index === 0 ? "high" : "auto"}
-              className="w-full h-full object-cover rounded-lg"
+              className="w-full h-full object-cover"
             />
           </div>
         ))}
 
         {/* Gradients */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/30 via-black/10 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-black/10" />
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-ink/10" />
 
         {/* Navigation Buttons */}
-        <button
-          className="bg-white rounded-full absolute left-2 top-1/2 -translate-y-1/2 p-1 hover:scale-110 transition-all duration-300 will-change-transform"
-          aria-label="Imazhi i mëparshëm"
-          onClick={prev}
-        >
-          <ChevronLeft fontSize="large" />
-        </button>
-        <button
-          className="bg-white rounded-full absolute right-2 top-1/2 -translate-y-1/2 p-1 hover:scale-110 transition-all duration-300 will-change-transform"
-          aria-label="Imazhi tjetër"
-          onClick={next}
-        >
-          <ChevronRight fontSize="large" />
-        </button>
+        {images.length > 1 && (
+          <>
+            <button
+              type="button"
+              className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-lg backdrop-blur transition-[background-color,transform] duration-300 hover:scale-105 hover:bg-white md:left-5 md:h-12 md:w-12"
+              aria-label="Imazhi i mëparshëm"
+              onClick={prev}
+            >
+              <ChevronLeft size={22} />
+            </button>
+            <button
+              type="button"
+              className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-ink shadow-lg backdrop-blur transition-[background-color,transform] duration-300 hover:scale-105 hover:bg-white md:right-5 md:h-12 md:w-12"
+              aria-label="Imazhi tjetër"
+              onClick={next}
+            >
+              <ChevronRight size={22} />
+            </button>
+          </>
+        )}
 
         {/* Image Counter */}
-        <span className="absolute right-2 top-2 bg-black/40 backdrop-blur-sm border border-white/20 px-3 py-1.5 rounded-full flex items-center justify-center text-white text-sm font-semibold shadow-md">
+        <span className="absolute bottom-4 left-4 flex items-center justify-center rounded-full bg-ink/55 px-3.5 py-1.5 text-xs font-semibold tracking-wide text-white ring-1 ring-white/20 backdrop-blur-md md:bottom-5 md:left-5">
           {currentImageIndex + 1} / {images.length}
         </span>
       </div>
 
       {/* Thumbnails */}
-      <div
-        ref={thumbsRef}
-        className="flex w-full md:grid md:grid-cols-7 xl:grid-cols-9 gap-3 overflow-x-auto md:overflow-visible hide-scrollbar snap-x snap-mandatory"
-      >
-        {images.map((src, index) => (
-          <Image
-            key={index}
-            alt={altFor(index)}
-            src={getImageSrc(src)}
-            loading="lazy"
-            priority="auto"
-            className={`object-cover w-32 h-20 flex-shrink-0 transition-all duration-500 will-change-transform rounded-xl cursor-pointer
-              ${index === currentImageIndex ? "border-2 border-blue-500" : "border-2 border-gray-500"}
-              hover:border-blue-300`}
-            onClick={() => {
-              setInstant(false);
-              setCurrentImageIndex(index);
-              onImageClick?.(index);
-            }}
-          />
-        ))}
-      </div>
+      {images.length > 1 && (
+        <div
+          ref={thumbsRef}
+          className="flex w-full gap-2.5 overflow-x-auto hide-scrollbar snap-x snap-mandatory py-1 px-0.5"
+        >
+          {images.map((src, index) => (
+            <Image
+              key={index}
+              alt={altFor(index)}
+              src={getImageSrc(src)}
+              loading="lazy"
+              priority="auto"
+              className={`h-16 w-24 flex-shrink-0 cursor-pointer snap-start rounded-2xl object-cover transition-[opacity,box-shadow] duration-300 md:h-20 md:w-32
+              ${index === currentImageIndex ? "opacity-100 ring-2 ring-brand ring-offset-2 ring-offset-ivory" : "opacity-55 hover:opacity-100"}`}
+              onClick={() => {
+                setInstant(false);
+                setCurrentImageIndex(index);
+                onImageClick?.(index);
+              }}
+            />
+          ))}
+        </div>
+      )}
     </div>
   );
 };

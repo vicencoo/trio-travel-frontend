@@ -5,10 +5,16 @@ import { packageServices } from "@/services/packageServices";
 
 export const useViewPackage = () => {
   const { slug } = useParams();
-  const [packageData, setPackageData] = useState<TouristPackage | null>(null);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
+  // The result is kept with the id it was loaded for: this page stays mounted
+  // when the menu links to another one, and must never show the old data there
+  const [loaded, setLoaded] = useState<{
+    id: string | undefined;
+    data: TouristPackage | null;
+  } | null>(null);
   const [currentImageIndex, setCurrentImageIndex] = useState<number>(0);
   const id = slug?.split("-").pop();
+  const isLoading = loaded === null || loaded.id !== id;
+  const packageData = isLoading ? null : loaded.data;
 
   const images = packageData?.package_images || [];
 
@@ -21,17 +27,26 @@ export const useViewPackage = () => {
   };
 
   useEffect(() => {
-    const getPackage = async () => {
+    let isCurrent = true;
+
+    const load = async () => {
+      let data: TouristPackage | null = null;
       try {
         const res = await packageServices.getOne(Number(id));
-        if (res.data) setPackageData(res.data);
+        data = res.data ?? null;
       } catch (err) {
         console.error(err);
-      } finally {
-        setIsLoading(false);
       }
+      // Ignore a slow answer for a page the visitor already left
+      if (!isCurrent) return;
+      setCurrentImageIndex(0);
+      setLoaded({ id, data });
     };
-    getPackage();
+    load();
+
+    return () => {
+      isCurrent = false;
+    };
   }, [id]);
 
   return {

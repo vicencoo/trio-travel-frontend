@@ -6,62 +6,64 @@ const available = ZOI_UNITS.filter((u) => u.status === "available").length;
 
 // Featured band that points visitors to the Zoi Villa Residence page
 export const ZoiVillaPromo = () => (
-  <section className="public-reveal grid grid-cols-1 overflow-hidden rounded-3xl bg-navy text-white shadow-xl md:grid-cols-[1.05fr_0.95fr]">
-    <div className="flex flex-col justify-center gap-6 px-6 py-9 md:px-10 md:py-12">
-      <span className="inline-flex w-max items-center gap-2 rounded-full bg-gold px-4 py-1 text-sm font-semibold text-navy">
-        <BadgeCheck size={15} />
+  <section className="public-reveal grid grid-cols-1 overflow-hidden rounded-[1.75rem] bg-ink text-white md:rounded-4xl lg:grid-cols-[1fr_1.1fr]">
+    <div className="flex flex-col justify-center gap-8 px-6 py-10 sm:px-10 md:py-14 lg:px-14">
+      <span className="eyebrow eyebrow-light">
+        <BadgeCheck size={14} className="text-brand-light" />
         Projekt i rekomanduar
       </span>
 
-      <div className="flex flex-col gap-3">
-        <h2 className="text-3xl font-semibold md:text-4xl">{ZOI_VILLA.name}</h2>
-        <p className="flex items-center gap-2 text-sm text-white/70">
-          <MapPin size={15} className="text-gold" />
+      <div className="flex flex-col gap-4">
+        <h2 className="display-lg">{ZOI_VILLA.name}</h2>
+        <p className="flex items-center gap-2 text-sm font-medium text-white/65">
+          <MapPin size={15} className="text-brand-light" />
           {ZOI_VILLA.city}, {ZOI_VILLA.country}
         </p>
-        <p className="max-w-xl text-base leading-7 text-white/80 md:text-lg">
+        <p className="lead max-w-xl text-white/75">
           {ZOI_VILLA.tagline}. Shikoni fotot, planimetritë dhe disponueshmërinë
           e çdo apartamenti.
         </p>
       </div>
 
-      <div className="grid grid-cols-3 gap-3 text-center">
+      <dl className="grid grid-cols-3 divide-x divide-white/10 border-y border-white/10">
         {[
           { value: ZOI_UNITS.length, label: "Apartamente" },
           { value: available, label: "Në shitje" },
           { value: ZOI_VILLA.parkingSpots, label: "Parkime" },
         ].map((stat) => (
-          <div
-            key={stat.label}
-            className="rounded-2xl bg-white/5 px-2 py-3 ring-1 ring-white/10"
-          >
-            <div className="text-2xl font-bold text-gold">{stat.value}</div>
-            <div className="text-xs text-white/70">{stat.label}</div>
+          <div key={stat.label} className="flex flex-col gap-1 px-4 py-5 first:pl-0">
+            <dd className="font-display text-3xl font-medium md:text-4xl">
+              {stat.value}
+            </dd>
+            <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-white/55">
+              {stat.label}
+            </dt>
           </div>
         ))}
-      </div>
+      </dl>
 
-      <Link
-        to={ZOI_VILLA_PATH}
-        className="inline-flex w-max items-center gap-2 rounded-md bg-white px-6 py-3 text-sm font-semibold text-navy transition-colors duration-200 hover:bg-amber-200"
-      >
+      <Link to={ZOI_VILLA_PATH} className="btn btn-primary group w-full sm:w-max">
         Shiko apartamentet
-        <ArrowRight size={16} />
+        <ArrowRight
+          size={16}
+          className="transition-transform duration-300 group-hover:translate-x-1"
+        />
       </Link>
     </div>
 
     <Link
       to={ZOI_VILLA_PATH}
-      className="relative block min-h-[260px] md:min-h-full"
+      className="group relative block min-h-[280px] overflow-hidden lg:min-h-full"
       aria-label={`Apartamentet në ${ZOI_VILLA.name}`}
     >
       <img
         src={ZOI_VILLA.coverImage}
         alt={`${ZOI_VILLA.name}, ${ZOI_VILLA.city}`}
         loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover"
+        decoding="async"
+        className="img-zoom absolute inset-0 h-full w-full object-cover"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-navy/60 via-transparent to-transparent md:bg-gradient-to-l" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent lg:bg-gradient-to-r lg:from-ink/40" />
     </Link>
   </section>
 );
