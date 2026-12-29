@@ -33,7 +33,8 @@ export const useViewProperty = () => {
       let data: Property | null = null;
       try {
         const res = await propertyService.getOne(Number(id));
-        data = res.data ?? null;
+        // Anything without an id (e.g. an HTML error page) is not a result
+        data = res.data?.id ? res.data : null;
       } catch (err) {
         console.error('Getting property error', err);
       }

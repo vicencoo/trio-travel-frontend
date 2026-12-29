@@ -122,3 +122,15 @@ describe('Switching from one pronat page to another', () => {
     expect(getOne).toHaveBeenCalledTimes(2);
   });
 });
+
+it('shows the 404 page instead of crashing on an unexpected response', async () => {
+  getOne.mockReset();
+  getOne.mockResolvedValue(ok('<!doctype html>') as never);
+  renderWithProviders(
+    <Routes>
+      <Route path='/pronat/:slug' element={<ViewProperty />} />
+    </Routes>,
+    '/pronat/dicka-5',
+  );
+  expect(await screen.findByText('Faqja nuk u gjet')).toBeInTheDocument();
+});

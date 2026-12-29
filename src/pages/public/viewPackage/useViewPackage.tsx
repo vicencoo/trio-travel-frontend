@@ -33,7 +33,8 @@ export const useViewPackage = () => {
       let data: TouristPackage | null = null;
       try {
         const res = await packageServices.getOne(Number(id));
-        data = res.data ?? null;
+        // Anything without an id (e.g. an HTML error page) is not a result
+        data = res.data?.id ? res.data : null;
       } catch (err) {
         console.error(err);
       }

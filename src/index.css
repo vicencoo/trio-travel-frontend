@@ -206,18 +206,20 @@ body.dash-open #root {
     .public-page-content :where(.public-reveal, .site-card, section) {
       animation: public-reveal 0.45s ease-out both;
       animation-timeline: view();
-      animation-range: entry 0% cover 22%;
+      /* Fixed distances, not percentages: a percentage grows with the height
+         of the section, which left long lists pale on phones */
+      animation-range: cover 0px cover 140px;
       will-change: opacity, translate;
     }
 
     .public-page-content
       :where(.public-reveal:nth-child(2), .site-card:nth-child(2)) {
-      animation-range: entry 2% cover 24%;
+      animation-range: cover 20px cover 160px;
     }
 
     .public-page-content
       :where(.public-reveal:nth-child(3), .site-card:nth-child(3)) {
-      animation-range: entry 4% cover 26%;
+      animation-range: cover 40px cover 180px;
     }
   }
 }
